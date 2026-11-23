@@ -6,7 +6,7 @@ import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.awt.geom.Line2D;
 
-public class GameView extends JFrame implements GameViewModelListener {
+public class GameView extends JFrame implements GameViewModelListener, BoardViewModelListener {
     private final int BOARD_SIZE = AppConfig.getInt("board_size");
     private JButton[][] buttons = new JButton[BOARD_SIZE][BOARD_SIZE];
     private JPanel board;
@@ -82,6 +82,7 @@ public class GameView extends JFrame implements GameViewModelListener {
         }
     }
 
+    @Override
     public void onBoardUpdated(GameViewModel gameViewModel) {
         JButton button = buttons[gameViewModel.getRow()][gameViewModel.getColumn()];
         button.setBackground(gameViewModel.getColor());
@@ -101,6 +102,22 @@ public class GameView extends JFrame implements GameViewModelListener {
         if (gameViewModel.getWinner() != 0){
             handleWin(gameViewModel);
         }
+    }
+
+    @Override
+    public void onBoardSet(BoardViewModel boardViewModel) {
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                JButton button = buttons[row][col];
+                button.setBackground(boardViewModel.getButtonColor(row, col));
+            }
+        }
+
+        drawingpanel.repaint();
+
+//        if (boardViewModel.getWinner() != 0){
+//            handleWin(gameViewModel);
+//        }
     }
 
     public void handleWin(GameViewModel gameViewModel) {
