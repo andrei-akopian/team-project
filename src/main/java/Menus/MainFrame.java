@@ -8,6 +8,9 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.GridLayout;
 
+import Tutorial.PuzzlesData;
+import Tutorial.TutorialPanel;
+
 public class MainFrame extends JFrame {
 
     private CardLayout cardLayout;
@@ -24,6 +27,7 @@ public class MainFrame extends JFrame {
 
         contentPanel.add(new LoginView(), "LOGINVIEW");
         contentPanel.add(new PlayMenuView(), "PLAYMENUVIEW");
+        contentPanel.add(new TutorialPanel(new PuzzlesData().getPuzzles()), "TUTORIALPANEL");
 
         add(createNavigationPanel(), BorderLayout.WEST);
         add(contentPanel, BorderLayout.CENTER);
@@ -40,6 +44,7 @@ public class MainFrame extends JFrame {
 
         JButton loginviewButton = new JButton("Login View");
         JButton playmenuviewButton = new JButton("Play Menu View");
+        JButton tutorialpanelButton = new JButton("Tutorial");
 
         loginviewButton.addActionListener(
                 e -> showView("LOGIN VIEW")
@@ -47,10 +52,14 @@ public class MainFrame extends JFrame {
         playmenuviewButton.addActionListener(
                 e -> showView("PLAYMENUVIEW")
         );
+        tutorialpanelButton.addActionListener(
+                e -> showView("TUTORIALPANEL")
+        );
 
         panel.setLayout(new GridLayout(0, 1));
         panel.add(loginviewButton);
         panel.add(playmenuviewButton);
+        panel.add(tutorialpanelButton);
 
         return panel;
     }
