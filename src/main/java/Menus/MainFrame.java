@@ -1,8 +1,13 @@
 package Menus;
 
+import app.AccountViewFactory;
+import interface_adapter.login.LoginViewModel;
+import interface_adapter.signup.SignupViewModel;
+import java.net.URI;
+
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.JButton;
 import javax.swing.SwingUtilities;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -16,7 +21,18 @@ public class MainFrame extends JFrame {
     private CardLayout cardLayout;
     private JPanel contentPanel;
 
+    /**
+     * Creates the application with the CSC207 account API.
+     */
     public MainFrame() {
+        this(URI.create("https://csc207-20269-vm.teach.cs.toronto.edu"));
+    }
+
+    /**
+     * Creates the application using the supplied account API.
+     * @param apiBase base address of the account API
+     */
+    public MainFrame(URI apiBase) {
         setTitle("My Application");
         setSize(1000, 1000);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -36,6 +52,10 @@ public class MainFrame extends JFrame {
         showView("LOGINVIEW");
     }
 
+    /**
+     * Shows a panel registered under the supplied name.
+     * @param viewName name of a panel registered in the main window
+     */
     public void showView(String viewName) {
         cardLayout.show(contentPanel, viewName);
     }
@@ -70,6 +90,10 @@ public class MainFrame extends JFrame {
         return panel;
     }
 
+    /**
+     * Starts the application on the Swing event dispatch thread.
+     * @param args command-line arguments, which are unused
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             MainFrame frame = new MainFrame();

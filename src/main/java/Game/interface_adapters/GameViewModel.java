@@ -11,16 +11,18 @@ public class GameViewModel {
     private int column;
     private int player;
     private Color color;
+    private Color bgcolor;
     private int winner;
     private String statusMessage;
 
     private final List<GameViewModelListener> listeners = new ArrayList<>();
 
-    public void setMoveResult(int row, int column, int player, Color color, int winner, String statusMessage) {
+    public void setMoveResult(int row, int column, int player, Color color, Color bgcolor, int winner, String statusMessage) {
         this.row = row;
         this.column = column;
         this.player = player;
         this.color = color;
+        this.bgcolor = bgcolor;
         this.winner = winner;
         this.statusMessage = statusMessage;
     }
@@ -45,6 +47,10 @@ public class GameViewModel {
 
     public Color getColor() {
         return color;
+    }
+
+    public Color getBgcolor() {
+        return bgcolor;
     }
 
     public int getRow() {
