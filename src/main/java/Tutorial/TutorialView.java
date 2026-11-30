@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 public class TutorialView extends JFrame {
-
     public TutorialView(Map<String, List<Puzzle>> puzzles) {
         setLayout(new BorderLayout());
         setTitle("Tutorial");
