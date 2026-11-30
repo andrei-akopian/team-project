@@ -58,6 +58,6 @@ public class PuzzlesPanel extends JPanel {
         add(levelSelection);
         add(Box.createVerticalStrut(10));
         add(puzzleSelection);
-        setBorder(BorderFactory.createEmptyBorder(0, 400, 300, 400));
+        setBorder(BorderFactory.createEmptyBorder(0, 100, 300, 100));
     }
 }
