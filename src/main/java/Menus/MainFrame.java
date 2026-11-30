@@ -1,6 +1,5 @@
 package Menus;
 
-import Game.*;
 import app.AccountViewFactory;
 import interface_adapter.login.LoginViewModel;
 import interface_adapter.signup.SignupViewModel;

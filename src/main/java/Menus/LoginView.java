@@ -113,7 +113,6 @@ public class LoginView extends JPanel
 		JPanel actions = new JPanel(new GridLayout(0, 1, 5, 5));
 		signupButton.setName("signupButton");
 		signupButton.addActionListener(e -> {
-			signupViewModel.getState().setUsername(signupUsername.getText());
 			String password = new String(signupPassword.getPassword());
 			String confirmation = new String(repeatPassword.getPassword());
 			signupPassword.setText("");
