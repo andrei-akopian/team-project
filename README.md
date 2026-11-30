@@ -151,6 +151,6 @@ Methods:
 
 ```
 mvn install
-
+run src/main/java/Menus/MainFrame.java
 ```
 
