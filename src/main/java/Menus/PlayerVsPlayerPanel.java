@@ -8,8 +8,8 @@ import Game.use_cases.GameInteractor;
 import javax.swing.*;
 import java.awt.BorderLayout;
 
-public class PlayMenuView extends JPanel {
-    public PlayMenuView() {
+public class PlayerVsPlayerPanel extends JPanel {
+    public PlayerVsPlayerPanel() {
         setLayout(new BorderLayout());
         JLabel title = new JLabel("Player vs. Player");
         JButton playButton = new JButton("Play");

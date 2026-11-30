@@ -8,13 +8,7 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.GridLayout;
 
-import Game.interface_adapters.GameController;
-import Game.interface_adapters.GamePresenter;
-import Game.interface_adapters.GameViewModel;
-import Game.use_cases.GameInteractor;
-import Tutorial.Puzzle;
 import Tutorial.PuzzlesData;
-import Tutorial.PuzzlesInteractor;
 import Tutorial.TutorialPanel;
 
 public class MainFrame extends JFrame {
@@ -32,7 +26,7 @@ public class MainFrame extends JFrame {
         contentPanel = new JPanel(cardLayout);
 
         contentPanel.add(new LoginView(), "LOGINVIEW");
-        contentPanel.add(new PlayMenuView(), "PLAYERPANEL");
+        contentPanel.add(new PlayerVsPlayerPanel(), "PLAYERPANEL");
         contentPanel.add(new TutorialPanel(new PuzzlesData().getPuzzles()), "TUTORIALPANEL");
         contentPanel.add(new PlayerVsBotPanel(), "PLAYERBOTPANEL");
 
@@ -50,14 +44,14 @@ public class MainFrame extends JFrame {
         JPanel panel = new JPanel();
 
         JButton loginviewButton = new JButton("Login View");
-        JButton playmenuviewButton = new JButton("Player vs. Player");
+        JButton playerpanelButton = new JButton("Player vs. Player");
         JButton tutorialpanelButton = new JButton("Tutorial");
         JButton playerbotpanelButton = new JButton("Player vs. Bot");
 
         loginviewButton.addActionListener(
                 e -> showView("LOGINVIEW")
         );
-        playmenuviewButton.addActionListener(
+        playerpanelButton.addActionListener(
                 e -> showView("PLAYERPANEL")
         );
         tutorialpanelButton.addActionListener(
@@ -69,7 +63,7 @@ public class MainFrame extends JFrame {
 
         panel.setLayout(new GridLayout(0, 1));
         panel.add(loginviewButton);
-        panel.add(playmenuviewButton);
+        panel.add(playerpanelButton);
         panel.add(tutorialpanelButton);
         panel.add(playerbotpanelButton);
 
