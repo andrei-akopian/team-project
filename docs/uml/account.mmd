@@ -1,0 +1,286 @@
+%% Account and local JSON storage UML, updated 2026-11-30.
+%% One application JFrame; LoginView contains the account panel and both forms.
+%% Signup, login, and logout are implemented. Settings remain separate.
+%% LocalJsonStorage is implemented as a standalone writer; no production caller is wired.
+classDiagram
+    direction TB
+
+    namespace View {
+        class JFrame
+        class JPanel
+        class MainFrame {
+            -CardLayout cardLayout
+            -JPanel contentPanel
+            +MainFrame()
+            +MainFrame(apiBase : URI)
+            +showView(viewName : String) void
+        }
+        class LoginView {
+            -LoginController loginController
+            -SignupController signupController
+            -LogoutController logoutController
+            -LoginViewModel loginViewModel
+            -SignupViewModel signupViewModel
+            +setControllers(login : LoginController, signup : SignupController, logout : LogoutController) void
+            +showLoginForm() void
+            +showSignupForm() void
+            +onLoginStateChanged(state : LoginState) void
+            +onSignupStateChanged(state : SignupState) void
+        }
+        class PlayMenuView
+        class MainFrameNavigator {
+            -JPanel view
+            +showView(viewName : String) void
+        }
+    }
+
+    namespace Interface_Adapters {
+        class ViewNavigator {
+            <<interface>>
+            +showView(viewName : String) void
+        }
+        class LoginController {
+            +execute(username : String, password : String) void
+        }
+        class SignupController {
+            +execute(username : String, password : String, repeatPassword : String) void
+        }
+        class LogoutController {
+            +execute() void
+        }
+        class LoginPresenter {
+            +prepareSuccessView(data : LoginOutputData) void
+            +prepareFailView(error : String) void
+        }
+        class SignupPresenter {
+            +prepareSuccessView(data : SignupOutputData) void
+            +prepareFailView(error : String) void
+        }
+        class LogoutPresenter {
+            +prepareSuccessView() void
+        }
+        class LoginViewModel {
+            -LoginState state
+            +getState() LoginState
+            +setState(state : LoginState) void
+            +addListener(listener : LoginViewModelListener) void
+            +fireStateChanged() void
+        }
+        class SignupViewModel {
+            -SignupState state
+            +getState() SignupState
+            +setState(state : SignupState) void
+            +addListener(listener : SignupViewModelListener) void
+            +fireStateChanged() void
+        }
+        class LoginViewModelListener {
+            <<interface>>
+            +onLoginStateChanged(state : LoginState) void
+        }
+        class SignupViewModelListener {
+            <<interface>>
+            +onSignupStateChanged(state : SignupState) void
+        }
+        class LoginState {
+            -String username
+            -String error
+            -boolean loggedIn
+        }
+        class SignupState {
+            -String username
+            -String error
+            -boolean signupSuccessful
+        }
+    }
+
+    namespace Login_Use_Case {
+        class LoginInputBoundary {
+            <<interface>>
+            +execute(data : LoginInputData) void
+        }
+        class LoginInteractor {
+            +execute(data : LoginInputData) void
+        }
+        class LoginInputData {
+            -String username
+            -String password
+        }
+        class LoginOutputBoundary {
+            <<interface>>
+            +prepareSuccessView(data : LoginOutputData) void
+            +prepareFailView(error : String) void
+        }
+        class LoginOutputData {
+            -String username
+        }
+        class LoginUserDataAccessInterface {
+            <<interface>>
+            +existsByName(username : String) boolean
+            +get(username : String) User
+            +setCurrentUsername(name : String) void
+        }
+    }
+
+    namespace Signup_Use_Case {
+        class SignupInputBoundary {
+            <<interface>>
+            +execute(data : SignupInputData) void
+        }
+        class SignupInteractor {
+            +execute(data : SignupInputData) void
+        }
+        class SignupInputData {
+            -String username
+            -String password
+            -String repeatPassword
+        }
+        class SignupOutputBoundary {
+            <<interface>>
+            +prepareSuccessView(data : SignupOutputData) void
+            +prepareFailView(error : String) void
+        }
+        class SignupOutputData {
+            -String username
+        }
+        class SignupUserDataAccessInterface {
+            <<interface>>
+            +existsByName(username : String) boolean
+            +save(user : User) void
+        }
+    }
+
+    namespace Logout_Use_Case {
+        class LogoutInputBoundary {
+            <<interface>>
+            +execute() void
+        }
+        class LogoutInteractor {
+            +execute() void
+        }
+        class LogoutOutputBoundary {
+            <<interface>>
+            +prepareSuccessView() void
+        }
+    }
+
+    namespace Data_Access {
+        class ApiUserDataAccessObject {
+            -String currentUsername
+            +existsByName(username : String) boolean
+            +get(username : String) User
+            +save(user : User) void
+            +setCurrentUsername(name : String) void
+            +getCurrentUsername() String
+        }
+        class FileUserDataAccessObject
+        class InMemoryUserDataAccessObject
+        class LocalJsonStorage {
+            -Path replayDirectory
+            +LocalJsonStorage()
+            +LocalJsonStorage(replayDirectory : Path)
+            +getAccountDirectory(ownerUsername : String) Path
+            +save(ownerUsername : String, json : String) Path
+        }
+    }
+
+    namespace Entity {
+        class User {
+            -String username
+            -String passwordHash
+            +getUsername() String
+            +getPasswordHash() String
+        }
+        class UserFactory {
+            +create(username : String, password : String) User
+        }
+        class PasswordHasher {
+            +hash(password : String) String
+            +verify(password : String, storedHash : String) boolean
+        }
+    }
+
+    namespace App {
+        class AccountViewFactory {
+            +configure(view : LoginView, apiBase : URI) void
+        }
+    }
+
+    JFrame <|-- MainFrame
+    JPanel <|-- LoginView
+    JPanel <|-- PlayMenuView
+    MainFrame *-- "1" LoginView : contains
+    MainFrame *-- "1" PlayMenuView : contains
+    MainFrameNavigator ..|> ViewNavigator
+    MainFrameNavigator --> MainFrame : calls existing showView
+    MainFrameNavigator --> JPanel : finds owning window
+    MainFrame ..> AccountViewFactory : account assembly
+    MainFrame ..> LoginViewModel : creates
+    MainFrame ..> SignupViewModel : creates
+    AccountViewFactory ..> ApiUserDataAccessObject : creates shared instance
+    AccountViewFactory ..> MainFrameNavigator : creates
+    AccountViewFactory ..> LoginController : wires login flow
+    AccountViewFactory ..> SignupController : wires signup flow
+    AccountViewFactory ..> LogoutController : wires logout flow
+    LoginView --> LoginController : login action
+    LoginView --> SignupController : signup action
+    LoginView --> LogoutController : logout action
+    LoginView --> LoginViewModel : reads login state
+    LoginView --> SignupViewModel : reads signup state
+    LoginView ..|> LoginViewModelListener
+    LoginView ..|> SignupViewModelListener
+    LoginViewModel --> LoginViewModelListener : notifies
+    SignupViewModel --> SignupViewModelListener : notifies
+    LoginViewModel *-- LoginState
+    SignupViewModel *-- SignupState
+
+    LoginController --> LoginInputBoundary
+    LoginController ..> LoginInputData : creates
+    LoginInteractor ..|> LoginInputBoundary
+    LoginInteractor ..> LoginInputData : consumes
+    LoginInteractor --> LoginUserDataAccessInterface
+    LoginInteractor --> LoginOutputBoundary
+    LoginInteractor ..> LoginOutputData : creates
+    LoginInteractor ..> User
+    LoginInteractor ..> PasswordHasher : verifies password
+    LoginPresenter ..|> LoginOutputBoundary
+    LoginPresenter --> LoginViewModel : updates and notifies
+    LoginPresenter --> ViewNavigator : show PLAYMENUVIEW on success
+    LoginPresenter ..> LoginOutputData : consumes
+
+    LogoutController --> LogoutInputBoundary
+    LogoutInteractor ..|> LogoutInputBoundary
+    LogoutInteractor --> LoginUserDataAccessInterface : clears current username
+    LogoutInteractor --> LogoutOutputBoundary
+    LogoutPresenter ..|> LogoutOutputBoundary
+    LogoutPresenter --> LoginViewModel : resets login state
+    LogoutPresenter --> SignupViewModel : resets signup state
+    LogoutPresenter --> ViewNavigator : shows LOGINVIEW
+
+    SignupController --> SignupInputBoundary
+    SignupController ..> SignupInputData : creates
+    SignupInteractor ..|> SignupInputBoundary
+    SignupInteractor ..> SignupInputData : consumes
+    SignupInteractor --> SignupUserDataAccessInterface
+    SignupInteractor --> SignupOutputBoundary
+    SignupInteractor --> UserFactory
+    SignupInteractor ..> SignupOutputData : creates
+    SignupPresenter ..|> SignupOutputBoundary
+    SignupPresenter --> SignupViewModel : updates and notifies
+    SignupPresenter ..> SignupOutputData : consumes
+    UserFactory ..> User : creates
+    UserFactory ..> PasswordHasher : hashes password
+
+    ApiUserDataAccessObject ..|> LoginUserDataAccessInterface
+    ApiUserDataAccessObject ..|> SignupUserDataAccessInterface
+    FileUserDataAccessObject ..|> LoginUserDataAccessInterface
+    FileUserDataAccessObject ..|> SignupUserDataAccessInterface
+    InMemoryUserDataAccessObject ..|> LoginUserDataAccessInterface
+    InMemoryUserDataAccessObject ..|> SignupUserDataAccessInterface
+
+    note for MainFrame "Only application JFrame; use CardLayout to switch panels."
+    note for MainFrameNavigator "Delegates navigation to the MainFrame containing the account panel."
+    note for LoginView "One JPanel with login and signup forms and a signed-in account panel.\nSigning out restores the forms."
+    note for ApiUserDataAccessObject "Stores account names and salted hashes through the CSC207 API. The current username stays in memory."
+    note for FileUserDataAccessObject "Legacy local account storage. The running app uses the API."
+    note for InMemoryUserDataAccessObject "Alternative for tests; share within each signup/login flow."
+    note for LocalJsonStorage "Takes the owner username and ready-made JSON text. Writes one UTF-8 file per replay in the owner's directory. No production caller is wired."

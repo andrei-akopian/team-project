@@ -1,61 +1,87 @@
 package Menus;
 
 import Game.*;
+import app.AccountViewFactory;
+import interface_adapter.login.LoginViewModel;
+import interface_adapter.signup.SignupViewModel;
+import java.net.URI;
 
 import javax.swing.*;
 import java.awt.*;
 
+/** The application window that registers panels and assembles the account feature. */
 public class MainFrame extends JFrame {
 
-  private CardLayout cardLayout;
-  private JPanel contentPanel;
+	private CardLayout cardLayout;
+	private JPanel contentPanel;
 
-  public MainFrame() {
-    setTitle("My Application");
-    setSize(1000, 1000);
-    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    setLocationRelativeTo(null);
+	/**
+	 * Creates the application with the CSC207 account API.
+	 */
+	public MainFrame(){
+		this(URI.create("https://csc207-20269-vm.teach.cs.toronto.edu"));
+	}
 
-    cardLayout = new CardLayout();
-    contentPanel = new JPanel(cardLayout);
+	/**
+	 * Creates the application using the supplied account API.
+	 * @param apiBase base address of the account API
+	 */
+	public MainFrame(URI apiBase){
+		setTitle("My Application");
+		setSize(1000, 1000);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setLocationRelativeTo(null);
 
-    contentPanel.add(new LoginView(), "LOGINVIEW");
-    contentPanel.add(new PlayMenuView(), "PLAYMENUVIEW");
+		cardLayout = new CardLayout();
+		contentPanel = new JPanel(cardLayout);
 
-    add(createNavigationPanel(), BorderLayout.WEST);
-    add(contentPanel, BorderLayout.CENTER);
+		LoginView loginView = new LoginView(new LoginViewModel(), new SignupViewModel());
+		AccountViewFactory.configure(loginView, apiBase);
+		contentPanel.add(loginView, "LOGINVIEW");
+		contentPanel.add(new PlayMenuView(), "PLAYMENUVIEW");
 
-    showView("LOGINVIEW");
-  }
+		add(createNavigationPanel(), BorderLayout.WEST);
+		add(contentPanel, BorderLayout.CENTER);
 
-  public void showView(String viewName) {
-    cardLayout.show(contentPanel, viewName);
-  }
+		showView("LOGINVIEW");
+	}
 
-  private JPanel createNavigationPanel() {
-    JPanel panel = new JPanel();
+	/**
+	 * Shows a panel registered under the supplied name.
+	 * @param viewName name of a panel registered in the main window
+	 */
+	public void showView(String viewName){
+		cardLayout.show(contentPanel, viewName);
+	}
 
-    JButton loginviewButton = new JButton("Login View");
-    JButton playmenuviewButton = new JButton("Play Menu View");
+	private JPanel createNavigationPanel(){
+		JPanel panel = new JPanel();
 
-    loginviewButton.addActionListener(
-            e -> showView("LOGIN VIEW")
-    );
-    playmenuviewButton.addActionListener(
-            e -> showView("PLAYMENUVIEW")
-    );
+		JButton loginviewButton = new JButton("Login View");
+		JButton playmenuviewButton = new JButton("Play Menu View");
 
-    panel.setLayout(new GridLayout(0, 1));
-    panel.add(loginviewButton);
-    panel.add(playmenuviewButton);
+		loginviewButton.addActionListener(
+			e -> showView("LOGINVIEW")
+		);
+		playmenuviewButton.addActionListener(
+			e -> showView("PLAYMENUVIEW")
+		);
 
-    return panel;
-  }
+		panel.setLayout(new GridLayout(0, 1));
+		panel.add(loginviewButton);
+		panel.add(playmenuviewButton);
 
-  public static void main(String[] args) {
-    SwingUtilities.invokeLater(() -> {
-      MainFrame frame = new MainFrame();
-      frame.setVisible(true);
-    });
-  }
+		return panel;
+	}
+
+	/**
+	 * Starts the application on the Swing event dispatch thread.
+	 * @param args command-line arguments, which are unused
+	 */
+	public static void main(String[] args){
+		SwingUtilities.invokeLater(() -> {
+			MainFrame frame = new MainFrame();
+			frame.setVisible(true);
+		});
+	}
 }
