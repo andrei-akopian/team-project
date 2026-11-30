@@ -106,6 +106,7 @@ public class GameView extends JFrame implements GameViewModelListener {
             button.setOpaque(true);
             button.setContentAreaFilled(true);
             button.setEnabled(true);
+            container.setBackground(gameViewModel.getBgcolor());
             return;
         }
 
@@ -116,17 +117,14 @@ public class GameView extends JFrame implements GameViewModelListener {
 
         if (gameViewModel.getWinner() != 0) {
             handleWin(gameViewModel);
-        } else if (player == 1) {
-            container.setBackground(new Color(255, 255, 255));
         } else {
-            container.setBackground(new Color(60, 60, 60));
+            container.setBackground(gameViewModel.getBgcolor());
         }
     }
 
     public void handleWin(GameViewModel gameViewModel) {
         Color color = gameViewModel.getColor();
         String text = gameViewModel.getStatusMessage();
-        board.setBackground(color);
         setTitle(text);
         System.out.println(text);
         disableButtons();
