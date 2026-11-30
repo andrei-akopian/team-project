@@ -1,16 +1,31 @@
-package Game;
+package Menus;
 
 
-import javax.swing.*;
+import Game.interface_adapters.DrawingPanel;
+import Game.interface_adapters.GameController;
+import Game.use_cases.GameInputBoundary;
+import Game.use_cases.GameInteractor;
+import Game.interface_adapters.GamePresenter;
+import Game.interface_adapters.GameViewModel;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JLayeredPane;
+import javax.swing.SwingUtilities;
 import javax.swing.border.LineBorder;
-import java.awt.*;
-import java.awt.geom.Line2D;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 
 public class GameView extends JFrame implements GameViewModelListener {
     private final int BOARD_SIZE = AppConfig.getInt("board_size");
     private JButton[][] buttons = new JButton[BOARD_SIZE][BOARD_SIZE];
     private JPanel board;
     private DrawingPanel drawingpanel;
+    private JButton undobutton;
+    private JPanel container;
 
     private GameController gameController;
     private final GameViewModel gameViewModel;
@@ -20,7 +35,7 @@ public class GameView extends JFrame implements GameViewModelListener {
         this.gameViewModel.addListener(this);
         gameController = null;
         setTitle("Five in a Row");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         JLayeredPane layeredPane = new JLayeredPane();
         layeredPane.setPreferredSize(new Dimension(800, 800));
@@ -31,14 +46,14 @@ public class GameView extends JFrame implements GameViewModelListener {
         board.setBounds(0, 0, 800, 800);
         board.setOpaque(false);
 
-        JPanel container = new JPanel(new GridBagLayout());
+        container = new JPanel(new GridBagLayout());
 
         drawingpanel = new DrawingPanel();
         drawingpanel.setOpaque(false);
         drawingpanel.setBounds(0, 0, 800, 800);
         drawingpanel.setBackground(new Color(0, 0, 0, 0));
 
-        JButton undobutton = new JButton("Undo");
+        undobutton = new JButton("Undo");
         undobutton.addActionListener(e -> {
             gameController.undo();
         });
@@ -47,17 +62,17 @@ public class GameView extends JFrame implements GameViewModelListener {
         layeredPane.add(drawingpanel, JLayeredPane.PALETTE_LAYER);
         container.add(layeredPane);
         container.add(undobutton);
-
+        container.setBackground(new Color(60, 60, 60));
         add(container);
 
         pack();
-        setSize(1000,1000);
+        setSize(1000, 1000);
 
         setLocationRelativeTo(null);
         setVisible(true);
     }
 
-    public void populateBoardButtons () {
+    public void populateBoardButtons() {
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
                 JButton button = new JButton();
@@ -82,49 +97,52 @@ public class GameView extends JFrame implements GameViewModelListener {
         }
     }
 
-    public void updateBoard(int row, int col, int player, int winner) {
+    public void onBoardUpdated(GameViewModel gameViewModel) {
+        JButton button = buttons[gameViewModel.getRow()][gameViewModel.getColumn()];
+        button.setBackground(gameViewModel.getColor());
+
+        int player = gameViewModel.getPlayer();
         if (player == 0) {
-            buttons[row][col].setBackground(new Color(255, 228, 163));
-            buttons[row][col].setOpaque(true);
-            buttons[row][col].setContentAreaFilled(true);
-            buttons[row][col].setEnabled(true);
+            button.setOpaque(true);
+            button.setContentAreaFilled(true);
+            button.setEnabled(true);
             return;
-        } else if (player == 1) {
-            buttons[row][col].setBackground(Color.BLACK);
-        } else if (player == 2) {
-            buttons[row][col].setBackground(Color.WHITE);
         }
 
-        buttons[row][col].setOpaque(true);
-        buttons[row][col].setEnabled(false);
+        button.setOpaque(true);
+        button.setEnabled(false);
 
         drawingpanel.repaint();
 
-        if (winner != 0){
-            handleWin(winner);
+        if (gameViewModel.getWinner() != 0) {
+            handleWin(gameViewModel);
+        } else if (player == 1) {
+            container.setBackground(new Color(255, 255, 255));
+        } else {
+            container.setBackground(new Color(60, 60, 60));
         }
     }
 
-    public void handleWin(int winner) {
-        if (winner == 1) {
-            board.setBackground(Color.BLACK);
-            setTitle("Black Wins!");
-        } else if (winner == 2) {
-            board.setBackground(Color.WHITE);
-            setTitle("White Wins!");
-        }
+    public void handleWin(GameViewModel gameViewModel) {
+        Color color = gameViewModel.getColor();
+        String text = gameViewModel.getStatusMessage();
+        board.setBackground(color);
+        setTitle(text);
+        System.out.println(text);
         disableButtons();
     }
 
     public void disableButtons() {
-        for (JButton[] buttons_row:buttons){
-            for (JButton button: buttons_row){
+        for (JButton[] buttons_row : buttons) {
+            for (JButton button : buttons_row) {
                 button.setEnabled(false);
             }
         }
+        undobutton.setEnabled(false);
+
     }
 
-    public void setController(GameController gameController){
+    public void setController(GameController gameController) {
         this.gameController = gameController;
     }
 
@@ -137,7 +155,7 @@ public class GameView extends JFrame implements GameViewModelListener {
             GamePresenter presenter = new GamePresenter(gameViewModel);
 
             GameInputBoundary interactor =
-                    new BotGameInteractor(presenter);
+                    new GameInteractor(presenter);
 
             GameController controller =
                     new GameController(interactor);
