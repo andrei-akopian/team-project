@@ -41,7 +41,7 @@ public class MainFrame extends JFrame {
         cardLayout = new CardLayout();
         contentPanel = new JPanel(cardLayout);
 
-        contentPanel.add(new LoginView(), "LOGINVIEW");
+//        contentPanel.add(new LoginView(), "LOGINVIEW");
         contentPanel.add(new PlayerVsPlayerPanel(), "PLAYERPANEL");
         contentPanel.add(new TutorialPanel(new PuzzlesData().getPuzzles()), "TUTORIALPANEL");
         contentPanel.add(new PlayerVsBotPanel(), "PLAYERBOTPANEL");
