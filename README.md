@@ -139,9 +139,11 @@ Methods:
 
 ---
 ## API Usage
-**API Name:**
-**Documentation:** [Link]
-**How it is used in the program:**
+**API Name:** CSC207 account API
+
+**Documentation:** [CSC207 course example](https://github.com/CSC207-2026F-UofT/ca-login/blob/db-user/src/main/java/data_access/DBUserDataAccessObject.java)
+
+**How it is used in the program:** Signup checks if a username is taken and sends the username and salted password hash to the API. Login retrieves the account and verifies the entered password against the returned hash. Accounts from the old local JSON file need to be registered again for the API.
 
 ---
 ## How to Run
