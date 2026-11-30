@@ -20,14 +20,25 @@ Five in a row game, where the goal is to get exactly 5 in a row on a 15x15 board
 ### User Story 3: As a player, I want to be able to play against my friend sitting next to me to spend time with them.
 ### User Story 4: As a player, I want to be able to play against a computer to have fun and get better at the game.
 ### User Story 5: As a beginner player, I want to interact with a tutorial to learn how to play the game.
-(Add additional user stories as needed.)
 
 ---
 ## Use Cases
 ### 1. Login/logout/signup and save history
+Primary actor: player
+Preconditions: have account to login/ logged in to sign out/ no account to signup
+Trigger: Want to login/logout/signup
+Success outcome: action is performed and player sees correct menu
+Main Success Scenario: 
+- (login/signup) player enters their information
+- checks if players username exists/doesnt exist
+- checks if players password matches/checks if password and confirmation password match
+- player is logged in and is in the main menu
+- (signout) player is no longer in their account
+extensions:
+- if passwords dont match, it is rejected and displayed to the player
 ### 2. View match history and replays
 Primary actor: player
-Preconditions: have games played in the past 
+Preconditions: have games played in the past and logged in
 Trigger: player wants to see their past games
 Success outcome: previous games are shown to the player
 Main Success Scenario: 
@@ -63,6 +74,18 @@ Main Success Scenario:
 Extensions:
 - if the move is a winning move, the player is told they lost and they can no longer do anything
 ### 5. Use Tutorial
+Primary actor: player
+Preconditions: player is logged in
+Trigger: player wants to learn the game
+success outcome: opens tutorial game and completes the puzzle
+Main Success Scenario:
+- player selects difficulty
+- player selects puzzle
+- puzzle opens
+- player plays the correct moves
+- player wins the puzzle and that is displayed
+Extensions:
+- if the player makes an incorrect move, it is rejected and nothing happens
 
 (Add additional use cases as needed.)
 
@@ -73,8 +96,8 @@ Extensions:
 | Andrew      | 3            |
 | Andrei      | 4            |
 | Saiesh      | 5            |
-| Yuehan      | 2.           |
-| Jean        | 1.           |
+| Yuehan      | 2            |
+| Jean        | 1            |
 
 ---
 ## Entities
@@ -126,5 +149,6 @@ Methods:
 
 ```
 mvn install
+
 ```
 
