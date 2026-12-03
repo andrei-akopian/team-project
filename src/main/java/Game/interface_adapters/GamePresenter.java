@@ -19,7 +19,7 @@ public class GamePresenter implements GameOutputBoundary {
         Color bgcolor;
         if (response.getPlayer() == 0) {
             color = new Color(255, 228, 163);
-            bgcolor = (gameViewModel.getPlayer() != 1) ? Color.WHITE : new Color(60, 60, 60);
+            bgcolor = (gameViewModel.getColor() != Color.WHITE) ? Color.WHITE : new Color(60, 60, 60);
         } else {
             color = (response.getPlayer() == 1) ? Color.BLACK : Color.WHITE;
             bgcolor = (response.getPlayer() != 1) ? new Color(60, 60, 60) : Color.WHITE;
