@@ -28,6 +28,8 @@ public class RulesPanel extends JPanel {
         rules.setEditable(false);
         add(title, BorderLayout.NORTH);
         add(rules, BorderLayout.CENTER);
-        setBorder(BorderFactory.createEmptyBorder(20, 400, 50, 400));
+        rules.setLineWrap(true);
+        rules.setWrapStyleWord(true);
+        setBorder(BorderFactory.createEmptyBorder(20, 100, 50, 100));
     }
 }

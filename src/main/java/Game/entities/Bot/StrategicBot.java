@@ -17,7 +17,7 @@ public class StrategicBot extends RandomBot {
   }
   @Override
   public Move calculateMove(Board board) {
-    BoardAnalyzer boardAnalyzer = new BoardAnalyzer(board);
+    HeuristicBoardAnalyzer boardAnalyzer = new HeuristicBoardAnalyzer(board);
     // 1. If bot is about to win, it makes the move
     Move candidate = boardAnalyzer.findWinningMove(getPlayerId());
     if (candidate != null) {
@@ -39,6 +39,6 @@ public class StrategicBot extends RandomBot {
       return candidate;
     }
     // 5. Make a heuristically good move.
-    return super.calculateMove(board);
+     return boardAnalyzer.maxEmptyPosition();
   }
 }

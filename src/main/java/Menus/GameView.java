@@ -59,7 +59,7 @@ public class GameView extends JFrame implements GameViewModelListener {
         });
 
         layeredPane.add(board, JLayeredPane.DEFAULT_LAYER);
-        layeredPane.add(drawingpanel, JLayeredPane.PALETTE_LAYER);
+//        layeredPane.add(drawingpanel, JLayeredPane.PALETTE_LAYER);
         container.add(layeredPane);
         container.add(undobutton);
         container.setBackground(new Color(60, 60, 60));
@@ -113,7 +113,7 @@ public class GameView extends JFrame implements GameViewModelListener {
         button.setOpaque(true);
         button.setEnabled(false);
 
-        drawingpanel.repaint();
+//        drawingpanel.repaint();
 
         if (gameViewModel.getWinner() != 0) {
             handleWin(gameViewModel);

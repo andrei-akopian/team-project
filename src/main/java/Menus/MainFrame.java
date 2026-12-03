@@ -13,7 +13,9 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.GridLayout;
 
-/** The application window that registers panels and assembles the account feature. */
+import Tutorial.PuzzlesData;
+import Tutorial.TutorialPanel;
+
 public class MainFrame extends JFrame {
 
     private CardLayout cardLayout;
@@ -42,7 +44,9 @@ public class MainFrame extends JFrame {
         LoginView loginView = new LoginView(new LoginViewModel(), new SignupViewModel());
         AccountViewFactory.configure(loginView, apiBase);
         contentPanel.add(loginView, "LOGINVIEW");
-        contentPanel.add(new PlayMenuView(), "PLAYMENUVIEW");
+        contentPanel.add(new PlayerVsPlayerPanel(), "PLAYERPANEL");
+        contentPanel.add(new TutorialPanel(new PuzzlesData().getPuzzles()), "TUTORIALPANEL");
+        contentPanel.add(new PlayerVsBotPanel(), "PLAYERBOTPANEL");
 
         add(createNavigationPanel(), BorderLayout.WEST);
         add(contentPanel, BorderLayout.CENTER);
@@ -62,18 +66,28 @@ public class MainFrame extends JFrame {
         JPanel panel = new JPanel();
 
         JButton loginviewButton = new JButton("Login View");
-        JButton playmenuviewButton = new JButton("Play Menu View");
+        JButton playerpanelButton = new JButton("Player vs. Player");
+        JButton tutorialpanelButton = new JButton("Tutorial");
+        JButton playerbotpanelButton = new JButton("Player vs. Bot");
 
         loginviewButton.addActionListener(
-            e -> showView("LOGINVIEW")
+                e -> showView("LOGINVIEW")
         );
-        playmenuviewButton.addActionListener(
-            e -> showView("PLAYMENUVIEW")
+        playerpanelButton.addActionListener(
+                e -> showView("PLAYERPANEL")
+        );
+        tutorialpanelButton.addActionListener(
+                e -> showView("TUTORIALPANEL")
+        );
+        playerbotpanelButton.addActionListener(
+                e -> showView("PLAYERBOTPANEL")
         );
 
         panel.setLayout(new GridLayout(0, 1));
         panel.add(loginviewButton);
-        panel.add(playmenuviewButton);
+        panel.add(playerpanelButton);
+        panel.add(tutorialpanelButton);
+        panel.add(playerbotpanelButton);
 
         return panel;
     }

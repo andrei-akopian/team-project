@@ -1,11 +1,12 @@
 # Five In A Row Game
 ## Team Information
 ### Team Members
-- Andrew Zhang
-- Saiesh Rampersad
-- Yuehan Gao
-- Andrei Akopian
+
 - Jean Huang
+- Yuehan Gao
+- Andrew Zhang
+- Andrei Akopian
+- Saiesh Rampersad
 
 ---
 ## Project Description
@@ -87,17 +88,16 @@ Main Success Scenario:
 Extensions:
 - if the player makes an incorrect move, it is rejected and nothing happens
 
-(Add additional use cases as needed.)
-
 ---
 ## Minimal Viable Product (MVP)
 | Team Member | MVP Use Case |
 |-------------|--------------|
+| Jean        | 1            |
+| Yuehan      | 2            |
 | Andrew      | 3            |
 | Andrei      | 4            |
 | Saiesh      | 5            |
-| Yuehan      | 2            |
-| Jean        | 1            |
+
 
 ---
 ## Entities
@@ -151,6 +151,6 @@ Methods:
 
 ```
 mvn install
-
+run src/main/java/Menus/MainFrame.java
 ```
 
