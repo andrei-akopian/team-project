@@ -1,9 +1,10 @@
-package Tutorial;
+package Tutorial.use_cases;
 import Game.entities.Game;
 import Game.use_cases.GameInputBoundary;
 import Game.use_cases.GameOutputBoundary;
 import Game.use_cases.GameOutputData;
 import Game.use_cases.Move;
+import Tutorial.entities.Puzzle;
 
 public class PuzzlesInteractor implements GameInputBoundary {
     private final Game game = new Game();
@@ -18,16 +19,28 @@ public class PuzzlesInteractor implements GameInputBoundary {
         this.presenter = presenter;
     }
 
+    /**
+     * generates the starting position of the puzzle
+     */
     public void initialisePosition() {
         for (Move m : puzzle.getStart()) { play(m); }
     }
 
+    /**
+     * makes a move
+     * @param m move
+     */
     private void play(Move m) {
         int player = game.getTurn();
         game.playerInput(m);
         presenter.prepareView(new GameOutputData(m.row, m.column, player, game.getWinner()));
     }
 
+    /**
+     * plays the user's move if it is correct according to the solution
+     * if the puzzle is not completed, also plays the response to the user's move
+     * @param move user's move
+     */
     @Override
     public void execute(Move move) {
         if (step >= moves.length) { return; }
@@ -40,6 +53,9 @@ public class PuzzlesInteractor implements GameInputBoundary {
         }
     }
 
+    /**
+     * if the puzzle is not completed, undo the last 2 moves: the user's last move and the response to it
+     */
     @Override
     public void undo() {
         if (step <= 0 || step == moves.length) { return; }

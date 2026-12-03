@@ -1,5 +1,8 @@
 package Tutorial;
 
+import Tutorial.data.PuzzlesData;
+import Tutorial.view.TutorialView;
+
 import javax.swing.SwingUtilities;
 
 public class Main {

@@ -1,4 +1,4 @@
-package Tutorial;
+package Tutorial.view;
 
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
@@ -8,7 +8,9 @@ import javax.swing.SwingConstants;
 import java.awt.BorderLayout;
 
 public class RulesPanel extends JPanel {
-
+    /**
+     * creates the panel which lists the rules of the game
+     */
     public RulesPanel() {
         setLayout(new BorderLayout());
         JLabel title = new JLabel("Rules", SwingConstants.CENTER);

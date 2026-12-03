@@ -1,4 +1,6 @@
-package Tutorial;
+package Tutorial.view;
+
+import Tutorial.entities.Puzzle;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -18,6 +20,10 @@ public class PuzzlesPanel extends JPanel {
     private final PuzzleOpener opener = new PuzzleOpener();
     private final Map<String, List<Puzzle>> puzzles;
 
+    /**
+     * creates the panel where the user can access puzzles
+     * @param puzzles map of puzzles by level
+     */
     public PuzzlesPanel(Map<String, List<Puzzle>> puzzles) {
         this.puzzles = puzzles;
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
