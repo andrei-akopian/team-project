@@ -14,7 +14,7 @@ public class Puzzle {
      * Creates a puzzle object
      * @param name name of the puzzle
      * @param level level of difficulty of puzzle
-     * @param start sequence of moves to initialise the puzzle
+     * @param start sequence of moves to initialize the puzzle
      * @param moves sequence of moves for the solution of the puzzle
      */
     public Puzzle(String name, String level, Move[] start, Move[] moves) {

@@ -30,6 +30,6 @@ public class RulesPanel extends JPanel {
         add(rules, BorderLayout.CENTER);
         rules.setLineWrap(true);
         rules.setWrapStyleWord(true);
-        setBorder(BorderFactory.createEmptyBorder(20, 100, 50, 100));
+        setBorder(BorderFactory.createEmptyBorder(20, 300, 50, 300));
     }
 }

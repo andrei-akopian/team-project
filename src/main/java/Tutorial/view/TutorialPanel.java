@@ -1,4 +1,5 @@
-package Tutorial;
+package Tutorial.view;
+import Tutorial.entities.Puzzle;
 
 import javax.swing.*;
 import java.awt.*;
