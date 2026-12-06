@@ -54,7 +54,8 @@ public class PuzzlesInteractor implements GameInputBoundary {
     }
 
     /**
-     * if the puzzle is not completed, undo the last 2 moves: the user's last move and the response to it
+     * if the puzzle is not completed and not at the start,
+     * then undo the last 2 moves: the user's last move and the automated response to it
      */
     @Override
     public void undo() {
