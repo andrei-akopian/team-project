@@ -6,18 +6,30 @@ import Game.interface_adapters.GameViewModel;
 import Game.use_cases.GameInteractor;
 
 import javax.swing.*;
-import java.awt.BorderLayout;
+import java.awt.*;
 
 public class PlayerVsPlayerPanel extends JPanel {
     public PlayerVsPlayerPanel() {
-        setLayout(new BorderLayout());
+        setLayout(new BoxLayout(this,  BoxLayout.Y_AXIS));
+
         JLabel title = new JLabel("Player vs. Player");
+        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        title.setFont(new Font("Arial", Font.BOLD, 28));
+
         JButton playButton = new JButton("Play");
+        playButton.setFont(new Font("Arial", Font.PLAIN, 20));
+        Dimension size = new Dimension(400, 200);
+        playButton.setPreferredSize(size);
+        playButton.setMaximumSize(size);
+        playButton.setMinimumSize(size);
         playButton.addActionListener(e -> {
             open();
         });
-        add(title, BorderLayout.NORTH);
-        add(playButton, BorderLayout.EAST);
+        playButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        add(title);
+        add(playButton);
+        setBorder(BorderFactory.createEmptyBorder(300, 0, 300, 0));
     }
     public void open() {
         GameViewModel model = new GameViewModel();
