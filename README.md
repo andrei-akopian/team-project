@@ -134,9 +134,19 @@ Methods:
 - public Move undo()
 - public ArrayList<Move> getMoveHistory()
 - public Board copy()
-### Puzzle (contains information which defines the setup and solution of a puzzle for the tutorial)
-(Add additional entities as needed.)
-
+### Puzzle (defines the setup and solution of a puzzle for the tutorial)
+Instance Variables:
+- private final string name
+- private final string level
+- private final Move[] start
+- private final Move[] moves
+Methods:
+- public puzzle(string name, string level, Move[] start, Move[] moves)
+- public string getName()
+- public string getLevel()
+- public Move[] getStart()
+- public Move[] getMoves()
+  
 ---
 ## API Usage
 **API Name:** CSC207 account API
