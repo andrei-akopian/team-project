@@ -1,6 +1,7 @@
 package Game.entities.Bot;
 
 import Game.entities.Board;
+import Game.entities.Bot.Heuristics.HeuristicStrategy;
 import Game.use_cases.Move;
 
 public class HeuristicBoardAnalyzer extends BoardAnalyzer {
@@ -80,7 +81,7 @@ public class HeuristicBoardAnalyzer extends BoardAnalyzer {
   }
 
   public int analyzePosition(int row, int col) {
-    int sum = (-Math.abs(row - board.BOARD_SIZE/2)-Math.abs(col - board.BOARD_SIZE/2))/2;
+    int sum = (-Math.abs(row - board.BOARD_SIZE/2) - Math.abs(col - board.BOARD_SIZE/2))/2;
     sum += directionalscan(row, col, 1, 1);
     sum += directionalscan(row, col, 1, 0);
     sum += directionalscan(row, col, 0, 1);
@@ -88,6 +89,8 @@ public class HeuristicBoardAnalyzer extends BoardAnalyzer {
   }
 
   public void buildHeuristicBoard() {
+    HeuristicStrategy strategy = new HeuristicStrategy();
+    strategy.initializeWeights(heuristicBoard);
     for (int row = 0; row < board.BOARD_SIZE; row++) {
         for(int column = 0; column < board.BOARD_SIZE; column++) {
           heuristicBoard[row][column] = analyzePosition(row, column);
