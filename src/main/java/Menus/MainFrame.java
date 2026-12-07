@@ -5,6 +5,8 @@ import interface_adapter.login.LoginViewModel;
 import interface_adapter.signup.SignupViewModel;
 import java.net.URI;
 
+import app.MatchHistoryViewFactory;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -41,14 +43,16 @@ public class MainFrame extends JFrame {
         cardLayout = new CardLayout();
         contentPanel = new JPanel(cardLayout);
 
+
         LoginView loginView = new LoginView(new LoginViewModel(), new SignupViewModel());
         AccountViewFactory.configure(loginView, apiBase);
         contentPanel.add(loginView, "LOGINVIEW");
         contentPanel.add(new PlayerVsPlayerPanel(), "PLAYERPANEL");
         contentPanel.add(new TutorialPanel(new PuzzlesData().getPuzzles()), "TUTORIALPANEL");
         contentPanel.add(new PlayerVsBotPanel(), "PLAYERBOTPANEL");
+        contentPanel.add(MatchHistoryViewFactory.create(loginView.getLoginViewModel()), "MATCHHISTORYVIEW");
 
-        add(createNavigationPanel(), BorderLayout.WEST);
+        add(createNavigationPanel(loginView.getLoginViewModel()), BorderLayout.WEST);
         add(contentPanel, BorderLayout.CENTER);
 
         showView("LOGINVIEW");
@@ -62,13 +66,14 @@ public class MainFrame extends JFrame {
         cardLayout.show(contentPanel, viewName);
     }
 
-    private JPanel createNavigationPanel() {
+    private JPanel createNavigationPanel(LoginViewModel loginViewModel) {
         JPanel panel = new JPanel();
 
         JButton loginviewButton = new JButton("Login View");
         JButton playerpanelButton = new JButton("Player vs. Player");
         JButton tutorialpanelButton = new JButton("Tutorial");
         JButton playerbotpanelButton = new JButton("Player vs. Bot");
+        JButton matchhistoryButton = new JButton("Match History");
 
         loginviewButton.addActionListener(
                 e -> showView("LOGINVIEW")
@@ -82,13 +87,20 @@ public class MainFrame extends JFrame {
         playerbotpanelButton.addActionListener(
                 e -> showView("PLAYERBOTPANEL")
         );
+        matchhistoryButton.setEnabled(loginViewModel.getState().isLoggedIn());
+        matchhistoryButton.addActionListener(
+                e -> showView("MATCHHISTORYVIEW")
+        );
+        loginViewModel.addListener(
+                state -> matchhistoryButton.setEnabled(state.isLoggedIn())
+        );
 
         panel.setLayout(new GridLayout(0, 1));
         panel.add(loginviewButton);
         panel.add(playerpanelButton);
         panel.add(tutorialpanelButton);
         panel.add(playerbotpanelButton);
-
+        panel.add(matchhistoryButton);
         return panel;
     }
 

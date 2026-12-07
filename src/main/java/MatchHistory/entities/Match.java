@@ -25,7 +25,7 @@ public class Match {
        this.result = result;
        this.player1 = player1;
        this.player2 = player2;
-       this.moves = moves;
+       this.moves = List.copyOf(moves);
     }
 
     public String getMatchNum() {
