@@ -2,6 +2,7 @@ package Tutorial.view;
 
 import Tutorial.entities.Puzzle;
 import Tutorial.interface_adaptors.PuzzlesAccessInterface;
+import Tutorial.interface_adaptors.PuzzlesAccessUseCase;
 import Tutorial.use_cases.PuzzlesGetter;
 
 import javax.swing.BorderFactory;
@@ -21,12 +22,13 @@ import java.util.Map;
 
 public class PuzzlesPanel extends JPanel {
     private final PuzzleOpener opener = new PuzzleOpener();
-    private final PuzzlesAccessInterface puzzlesAccess = new PuzzlesGetter();
+    private final PuzzlesAccessUseCase puzzlesAccess;
 
     /**
      * creates the panel where the user can access puzzles
      * */
-    public PuzzlesPanel() {
+    public PuzzlesPanel(PuzzlesAccessUseCase puzzlesAccess) {
+        this.puzzlesAccess = puzzlesAccess;
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         JLabel title = new JLabel("Puzzles", SwingConstants.CENTER);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -41,7 +43,7 @@ public class PuzzlesPanel extends JPanel {
         puzzleSelection.add(new JPanel(), "Select Level");
         List<String> names = new ArrayList<>();
         names.add("Select Level");
-        Map<String, List<Puzzle>> puzzles = puzzlesAccess.getPuzzles();
+        Map<String, List<Puzzle>> puzzles = this.puzzlesAccess.getPuzzles();
         for (Map.Entry<String, List<Puzzle>> e : puzzles.entrySet()) {
             JPanel level = new JPanel();
             for (Puzzle p : e.getValue()) {

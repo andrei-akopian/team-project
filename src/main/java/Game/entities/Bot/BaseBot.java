@@ -13,9 +13,7 @@ public abstract class BaseBot implements Bot {
   }
 
   @Override
-  public Move calculateMove(Board board) {
-    throw new UnsupportedOperationException("Not supported yet.");
-  }
+  public abstract Move calculateMove(Board board);
 
   @Override
   public int getPlayerId() {

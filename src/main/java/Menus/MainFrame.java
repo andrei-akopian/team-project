@@ -1,5 +1,6 @@
 package Menus;
 
+import Tutorial.data.PuzzlesData;
 import app.AccountViewFactory;
 import interface_adapter.login.LoginViewModel;
 import interface_adapter.signup.SignupViewModel;
@@ -44,7 +45,7 @@ public class MainFrame extends JFrame {
         AccountViewFactory.configure(loginView, apiBase);
         contentPanel.add(loginView, "LOGINVIEW");
         contentPanel.add(new PlayerVsPlayerPanel(), "PLAYERPANEL");
-        contentPanel.add(new TutorialPanel(), "TUTORIALPANEL");
+        contentPanel.add(new TutorialPanel(new PuzzlesData()), "TUTORIALPANEL");
         contentPanel.add(new PlayerVsBotPanel(), "PLAYERBOTPANEL");
 
         add(createNavigationPanel(), BorderLayout.WEST);
