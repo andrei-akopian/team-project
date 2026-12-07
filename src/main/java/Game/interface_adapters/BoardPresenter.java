@@ -29,13 +29,13 @@ public class BoardPresenter implements BoardOutputBoundary {
     for (int row = 0; row < BOARD_SIZE; row++) {
       for (int column = 0; column < BOARD_SIZE; column++) {
         if (board.getTile(row, column) == 0) {
-          tileEnabled[row][column] = false;
+          tileEnabled[row][column] = true;
           tileColors[row][column] = DEFAULT_TILE_COLOR;
-        } else if (board.getTile(row, column) == 1) {
-          tileEnabled[row][column] = true;
-          tileColors[row][column] = Color.WHITE;
         } else if (board.getTile(row, column) == 2) {
-          tileEnabled[row][column] = true;
+          tileEnabled[row][column] = false;
+          tileColors[row][column] = Color.WHITE;
+        } else if (board.getTile(row, column) == 1) {
+          tileEnabled[row][column] = false;
           tileColors[row][column] = Color.BLACK;
         }
       }

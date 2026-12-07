@@ -20,9 +20,10 @@ public class Game {
     }
 
     public void playerInput(Move move) {
+        caretaker.save(this); // save previous board state
+
         board.makeMove(move, turn);
         flipTurn();
-        caretaker.save(this);
     }
 
     private void flipTurn() {

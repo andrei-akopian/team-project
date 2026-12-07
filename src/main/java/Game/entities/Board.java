@@ -134,4 +134,16 @@ public class Board {
         }
         return newboard;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for  (int row = 0; row < BOARD_SIZE; row++) {
+            for  (int column = 0; column < BOARD_SIZE; column++) {
+                sb.append(boardState[row][column]);
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
 }

@@ -1,8 +1,6 @@
 package Menus;
 
-import Game.interface_adapters.GameController;
-import Game.interface_adapters.GamePresenter;
-import Game.interface_adapters.GameViewModel;
+import Game.interface_adapters.*;
 import Game.use_cases.BotGameInteractor;
 
 import javax.swing.*;
@@ -46,9 +44,11 @@ public class PlayerVsBotPanel extends JPanel {
   }
   public void open() {
     GameViewModel model = new GameViewModel();
+    BoardViewModel board = new BoardViewModel();
     GameView view = new GameView(model);
     GamePresenter presenter = new GamePresenter(model);
+    BoardPresenter boardPresenter = new BoardPresenter(board);
     String difficulty = dropdown.getSelectedItem().toString();
-    view.setController(new GameController(new BotGameInteractor(presenter, difficulty)));
+    view.setController(new GameController(new BotGameInteractor(boardPresenter, presenter, difficulty)));
   }
 }

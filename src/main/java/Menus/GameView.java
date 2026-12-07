@@ -25,11 +25,15 @@ public class GameView extends JFrame implements GameViewModelListener, BoardView
     private JPanel container;
 
     private GameController gameController;
-    private final GameViewModel gameViewModel;
+    private GameViewModel gameViewModel;
 
     public GameView(GameViewModel gameViewModel) {
+        this();
         this.gameViewModel = gameViewModel;
         this.gameViewModel.addListener(this);
+    }
+
+    public GameView() {
         gameController = null;
         setTitle("Five in a Row");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

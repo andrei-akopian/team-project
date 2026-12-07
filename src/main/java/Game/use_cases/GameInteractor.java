@@ -35,6 +35,7 @@ public class GameInteractor implements GameInputBoundary {
             System.out.println("Undo doesn't work right now.");
             return;
         }
+        game.undo();
         BoardOutputDecorator boardOutputDecorator = new BoardOutputDecorator(game.getBoard(), game.getTurn());
         boardPresenter.prepareView(boardOutputDecorator);
     }
