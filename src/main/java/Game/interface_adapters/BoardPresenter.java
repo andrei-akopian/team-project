@@ -2,7 +2,7 @@ package Game.interface_adapters;
 
 import Game.use_cases.BoardOutputBoundary;
 import Game.use_cases.BoardOutputDecorator;
-import java.awt.*;
+import java.awt.Color;
 
 public class BoardPresenter implements BoardOutputBoundary {
   private final BoardViewModel boardViewModel;
@@ -16,7 +16,7 @@ public class BoardPresenter implements BoardOutputBoundary {
     int winner = board.getWinner();
 
     Color bgcolor;
-    if (board.getWinner() != 0){
+    if (board.getWinner() != 0) {
       bgcolor = (board.getWinner() == 1) ? Color.WHITE : new Color(60, 60, 60);
     } else {
       bgcolor = (board.getTurn() == 1) ? new Color(60, 60, 60) : Color.WHITE;

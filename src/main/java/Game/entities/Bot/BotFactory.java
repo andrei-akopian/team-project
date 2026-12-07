@@ -8,8 +8,9 @@ public class BotFactory {
           "Medium", ReactiveBot::new,
           "Hard", StrategicBot::new
   );
-  public BotFactory(){}
-  public Bot build(String difficutlyLevel, int playerid){
-    return  factories.get(difficutlyLevel).apply(playerid);
+  public BotFactory() { }
+
+  public Bot build(String difficutlyLevel, int playerid) {
+    return factories.get(difficutlyLevel).apply(playerid);
   }
 }

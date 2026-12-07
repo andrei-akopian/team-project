@@ -13,7 +13,6 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.GridLayout;
 
-import Tutorial.data.PuzzlesData;
 import Tutorial.view.TutorialPanel;
 
 public class MainFrame extends JFrame {
@@ -45,7 +44,7 @@ public class MainFrame extends JFrame {
         AccountViewFactory.configure(loginView, apiBase);
         contentPanel.add(loginView, "LOGINVIEW");
         contentPanel.add(new PlayerVsPlayerPanel(), "PLAYERPANEL");
-        contentPanel.add(new TutorialPanel(new PuzzlesData().getPuzzles()), "TUTORIALPANEL");
+        contentPanel.add(new TutorialPanel(), "TUTORIALPANEL");
         contentPanel.add(new PlayerVsBotPanel(), "PLAYERBOTPANEL");
 
         add(createNavigationPanel(), BorderLayout.WEST);

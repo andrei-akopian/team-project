@@ -17,7 +17,13 @@ public class GameViewModel {
 
     private final List<GameViewModelListener> listeners = new ArrayList<>();
 
-    public void setMoveResult(int row, int column, int player, Color color, Color bgcolor, int winner, String statusMessage) {
+    public void setMoveResult(int row,
+                              int column,
+                              int player,
+                              Color color,
+                              Color bgcolor,
+                              int winner,
+                              String statusMessage) {
         this.row = row;
         this.column = column;
         this.player = player;

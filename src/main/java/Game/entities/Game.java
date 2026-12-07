@@ -1,7 +1,6 @@
 package Game.entities;
 
-import Game.entities.GameMomento.Caretaker;
-import Game.entities.GameMomento.Momento;
+import Game.entities.GameMemento.Caretaker;
 import Game.use_cases.Move;
 
 public class Game {

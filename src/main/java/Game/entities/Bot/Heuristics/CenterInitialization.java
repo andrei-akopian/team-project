@@ -7,7 +7,8 @@ public class CenterInitialization implements WeightInitializationInterface {
     int width = heuristicBoard[0].length;
     for (int row = 0; row < heuristicBoard.length; row++) {
       for (int column = 0; column < heuristicBoard[row].length; column++) {
-          heuristicBoard[row][column] = (-Math.abs(row - height/2) - Math.abs(column - width/2))/2;
+          heuristicBoard[row][column] =
+                  (-Math.abs(row - height / 2) - Math.abs(column - width / 2)) / 2;
       }
     }
   }

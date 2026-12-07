@@ -24,16 +24,16 @@ public class HeuristicBoardAnalyzer extends BoardAnalyzer {
   public int directionalscan(int row, int column, int drow, int dcolumn) {
     int wrow;
     int wcol;
-    int[] record = new int[2*board.WIN_THRESHOLD-1];
+    int[] record = new int[2 * board.WIN_THRESHOLD - 1];
     int j = 0;
     int spot = -1;
-    for (int i=-board.WIN_THRESHOLD+1; i<board.WIN_THRESHOLD; i++) {
+    for (int i = -board.WIN_THRESHOLD + 1; i < board.WIN_THRESHOLD; i++) {
       wrow = row + drow * i;
       wcol = column + dcolumn * i;
-      if (!board.inBounds(wrow, wcol)){
+      if (!board.inBounds(wrow, wcol)) {
         continue;
       }
-      if (i==0) {
+      if (i == 0) {
         spot = j;
       }
       record[j] = board.getTile(wrow, wcol);
@@ -53,7 +53,7 @@ public class HeuristicBoardAnalyzer extends BoardAnalyzer {
   public void buildHeuristicBoard() {
     heuristicStrategy.initializeWeights(heuristicBoard);
     for (int row = 0; row < board.BOARD_SIZE; row++) {
-        for(int column = 0; column < board.BOARD_SIZE; column++) {
+        for (int column = 0; column < board.BOARD_SIZE; column++) {
           heuristicBoard[row][column] += analyzePosition(row, column);
         }
     }
@@ -63,7 +63,7 @@ public class HeuristicBoardAnalyzer extends BoardAnalyzer {
     int max = Integer.MIN_VALUE;
     Move move = null;
     for (int row = 0; row < board.BOARD_SIZE; row++) {
-      for(int column = 0; column < board.BOARD_SIZE; column++) {
+      for (int column = 0; column < board.BOARD_SIZE; column++) {
         if (board.tileIsEmpty(row, column) && heuristicBoard[row][column] > max) {
           max = heuristicBoard[row][column];
           move = new Move(row, column);
@@ -83,4 +83,5 @@ public class HeuristicBoardAnalyzer extends BoardAnalyzer {
       s.append("\n");
     }
     return s.toString();
-  }}
+  }
+}

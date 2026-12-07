@@ -1,7 +1,7 @@
 package Game.interface_adapters;
 
 import Menus.BoardViewModelListener;
-import java.awt.*;
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,7 +32,11 @@ public class BoardViewModel {
     this.statusMessage = null;
   }
 
-  public void setMoveResult(Color bgcolor, Color[][] tileColors, boolean[][] tileEnabled, int winner, String statusMessage) {
+  public void setMoveResult(Color bgcolor,
+                            Color[][] tileColors,
+                            boolean[][] tileEnabled,
+                            int winner,
+                            String statusMessage) {
     this.bgcolor = bgcolor;
     this.buttonColors = tileColors;
     this.buttonEnabled = tileEnabled;

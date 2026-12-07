@@ -2,7 +2,6 @@ package Tutorial.data;
 
 import Game.use_cases.Move;
 import Tutorial.entities.Puzzle;
-import Tutorial.interface_adaptors.PuzzlesAccessInterface;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -12,8 +11,8 @@ import java.util.Map;
 /**
  * Object storing the data for each puzzle.
  */
-public class PuzzlesData implements PuzzlesAccessInterface {
-    private final Map<String, List<Puzzle>> puzzles = new LinkedHashMap<>();
+public class PuzzlesData {
+    public final Map<String, List<Puzzle>> puzzles = new LinkedHashMap<>();
 
     /**
      * Creates the puzzle objects representing the puzzles and stores them in a map.
@@ -28,15 +27,6 @@ public class PuzzlesData implements PuzzlesAccessInterface {
         addpuzzle3();
         addpuzzle4();
         addpuzzle5();
-    }
-
-    /**
-     * Get the puzzles for the tutorial.
-     * @return the map for puzzles by level.
-     */
-    @Override
-    public Map<String, List<Puzzle>> getPuzzles() {
-        return puzzles;
     }
 
     private void add(Puzzle puzzle) {

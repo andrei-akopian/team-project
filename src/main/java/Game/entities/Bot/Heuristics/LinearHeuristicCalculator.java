@@ -10,8 +10,8 @@ public class LinearHeuristicCalculator implements HeuristicCalculatorInterface {
     int lplayer = 0;
 
     // leftward scan
-    for (int i=position; i>=0; i--) {
-      if (directional_array[i]==0) {
+    for (int i = position; i >= 0; i--) {
+      if (directional_array[i] == 0) {
         continue;
       } else {
         if (lplayer == 0) {
@@ -27,8 +27,8 @@ public class LinearHeuristicCalculator implements HeuristicCalculatorInterface {
     }
 
     // rightward scan
-    for (int i=position; i<directional_array.length; i++) {
-      if (directional_array[i]==0) {
+    for (int i = position; i < directional_array.length; i++) {
+      if (directional_array[i] == 0) {
         continue;
       } else {
         if (rplayer == 0) {

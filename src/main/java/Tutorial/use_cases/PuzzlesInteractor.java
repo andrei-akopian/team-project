@@ -1,6 +1,11 @@
 package Tutorial.use_cases;
 import Game.entities.Game;
-import Game.use_cases.*;
+import Game.use_cases.BoardOutputBoundary;
+import Game.use_cases.BoardOutputDecorator;
+import Game.use_cases.GameInputBoundary;
+import Game.use_cases.GameOutputBoundary;
+import Game.use_cases.GameOutputData;
+import Game.use_cases.Move;
 import Tutorial.entities.Puzzle;
 
 public class PuzzlesInteractor implements GameInputBoundary {

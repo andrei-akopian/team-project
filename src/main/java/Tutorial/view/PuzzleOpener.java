@@ -1,6 +1,10 @@
 package Tutorial.view;
 
-import Game.interface_adapters.*;
+import Game.interface_adapters.BoardPresenter;
+import Game.interface_adapters.BoardViewModel;
+import Game.interface_adapters.GameController;
+import Game.interface_adapters.GamePresenter;
+import Game.interface_adapters.GameViewModel;
 import Menus.GameView;
 import Tutorial.use_cases.PuzzlesInteractor;
 import Tutorial.entities.Puzzle;
