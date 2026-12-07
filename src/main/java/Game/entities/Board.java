@@ -50,6 +50,21 @@ public class Board {
         return tileIsEmpty(move.row, move.column);
     }
 
+    public boolean hasEmptyTiles(){
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int column = 0; column < BOARD_SIZE; column++) {
+                if(boardState[row][column] == 0){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean isDraw() {
+        return !hasEmptyTiles() && getWinner() == 0;
+    }
+
     public boolean makeMove(Move move, int player) {
         if (player != 1 && player != 2) {
             return false;
