@@ -1,5 +1,6 @@
 package Menus;
 
+import Tutorial.data.PuzzlesData;
 import app.AccountViewFactory;
 import interface_adapter.login.LoginViewModel;
 import interface_adapter.signup.SignupViewModel;
@@ -46,7 +47,7 @@ public class MainFrame extends JFrame {
         LoginView loginView = new LoginView(new LoginViewModel(), new SignupViewModel());
         AccountViewFactory.configure(loginView, apiBase);
         contentPanel.add(loginView, "LOGINVIEW");
-        contentPanel.add(new TutorialPanel(), "TUTORIALPANEL");
+        contentPanel.add(new TutorialPanel(new PuzzlesData()), "TUTORIALPANEL");
         contentPanel.add(MatchHistoryViewFactory.create(loginView.getLoginViewModel()), "MATCHHISTORYVIEW");
         contentPanel.add(new PlayerVsPlayerPanel(loginView.getLoginViewModel()), "PLAYERPANEL");
         contentPanel.add(new PlayerVsBotPanel(loginView.getLoginViewModel()), "PLAYERBOTPANEL");
