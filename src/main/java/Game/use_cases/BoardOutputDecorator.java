@@ -9,4 +9,20 @@ public class BoardOutputDecorator {
     this.board = board;
     this.turn = turn;
   }
+
+  public int getWinner() {
+    return board.getWinner();
+  }
+
+  public int getTile(int row, int column) {
+    return board.getTile(row, column);
+  }
+
+  public int getTurn() {
+    return turn;
+  }
+
+  public int getBoardSize() {
+    return board.BOARD_SIZE;
+  }
 }

@@ -16,7 +16,7 @@ import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 
-public class GameView extends JFrame implements GameViewModelListener {
+public class GameView extends JFrame implements GameViewModelListener, BoardViewModelListener {
     private final int BOARD_SIZE = AppConfig.getInt("board_size");
     private JButton[][] buttons = new JButton[BOARD_SIZE][BOARD_SIZE];
     private JPanel board;
@@ -155,7 +155,6 @@ public class GameView extends JFrame implements GameViewModelListener {
             }
         }
         undobutton.setEnabled(false);
-
     }
 
     public void setController(GameController gameController) {
@@ -167,11 +166,14 @@ public class GameView extends JFrame implements GameViewModelListener {
 
             GameViewModel gameViewModel = new GameViewModel();
             GameView view = new GameView(gameViewModel);
+            BoardViewModel boardViewModel = new BoardViewModel();
+            boardViewModel.addListener(view);
 
             GamePresenter presenter = new GamePresenter(gameViewModel);
+            BoardPresenter boardPresenter = new BoardPresenter(boardViewModel);
 
             GameInputBoundary interactor =
-                    new GameInteractor(presenter);
+                    new GameInteractor(presenter, boardPresenter);
 
             GameController controller =
                     new GameController(interactor);

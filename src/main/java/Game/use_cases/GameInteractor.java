@@ -6,11 +6,13 @@ public class GameInteractor implements GameInputBoundary {
     private final Game game;
     private final GameOutputBoundary gamePresenter;
     private final BoardOutputBoundary boardPresenter;
+
     public GameInteractor(GameOutputBoundary gamePresenter) {
         this.gamePresenter = gamePresenter;
         boardPresenter = null;
         this.game = new Game();
     }
+
     public GameInteractor(GameOutputBoundary gamePresenter, BoardOutputBoundary boardPresenter) {
         this.gamePresenter = gamePresenter;
         this.game = new Game();
@@ -29,7 +31,10 @@ public class GameInteractor implements GameInputBoundary {
     @Override
     public void undo() {
         if (game.getWinner() != 0) { return; }
-        if (boardPresenter == null) { return; }
+        if (boardPresenter == null) {
+            System.out.println("Undo doesn't work right now.");
+            return;
+        }
         BoardOutputDecorator boardOutputDecorator = new BoardOutputDecorator(game.getBoard(), game.getTurn());
         boardPresenter.prepareView(boardOutputDecorator);
     }
