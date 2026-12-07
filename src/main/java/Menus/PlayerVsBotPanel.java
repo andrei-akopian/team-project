@@ -7,6 +7,10 @@ import Game.interface_adapters.GamePresenter;
 import Game.interface_adapters.GameViewModel;
 import Game.use_cases.BotGameInteractor;
 
+import MatchHistory.data_access.JsonMatchHistoryDAO;
+import MatchHistory.interface_adapters.MatchRecorder;
+import interface_adapter.login.LoginViewModel;
+
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -18,8 +22,10 @@ import java.awt.Dimension;
 import java.awt.Font;
 
 public class PlayerVsBotPanel extends JPanel {
+  private final LoginViewModel loginViewModel;
   private final JComboBox<String> dropdown;
-  public PlayerVsBotPanel() {
+  public PlayerVsBotPanel(LoginViewModel loginViewModel) {
+    this.loginViewModel = loginViewModel;
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
     JLabel title = new JLabel("Player vs. Bot");
@@ -59,6 +65,8 @@ public class PlayerVsBotPanel extends JPanel {
     GameView view = new GameView(model);
     board.addListener(view);
     GamePresenter presenter = new GamePresenter(model);
+    model.addListener(new MatchRecorder(new JsonMatchHistoryDAO(),
+            loginViewModel, "Player vs. Bot", "Computer"));
     BoardPresenter boardPresenter = new BoardPresenter(board);
     String difficulty = dropdown.getSelectedItem().toString();
     view.setController(new GameController(new BotGameInteractor(boardPresenter, presenter, difficulty)));
