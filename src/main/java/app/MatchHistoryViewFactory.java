@@ -8,6 +8,7 @@ import MatchHistory.use_cases.MatchHistoryDataAccessInterface;
 import MatchHistory.use_cases.view_history.ViewHistoryInteractor;
 import MatchHistory.view.MatchHistoryView;
 import interface_adapter.login.LoginViewModel;
+import MatchHistory.interface_adapters.replay.ReplayFactory;
 
 public class MatchHistoryViewFactory {
 
@@ -22,6 +23,10 @@ public class MatchHistoryViewFactory {
         ViewHistoryPresenter presenter = new ViewHistoryPresenter(viewModel);
         ViewHistoryInteractor interactor = new ViewHistoryInteractor(dataAccess, presenter);
         view.setController(new ViewHistoryController(interactor));
+        view.setReplayHandler(matchNum -> {
+            String username = loginViewModel.getState().getUsername();
+            ReplayFactory.create(username, matchNum).start();
+        });
         return view;
     }
 }
