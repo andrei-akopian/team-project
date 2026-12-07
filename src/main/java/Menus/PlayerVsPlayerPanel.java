@@ -1,8 +1,6 @@
 package Menus;
 
-import Game.interface_adapters.GameController;
-import Game.interface_adapters.GamePresenter;
-import Game.interface_adapters.GameViewModel;
+import Game.interface_adapters.*;
 import Game.use_cases.GameInteractor;
 
 import javax.swing.*;
@@ -33,8 +31,10 @@ public class PlayerVsPlayerPanel extends JPanel {
     }
     public void open() {
         GameViewModel model = new GameViewModel();
+        BoardViewModel board = new BoardViewModel();
         GameView view = new GameView(model);
         GamePresenter presenter = new GamePresenter(model);
-        view.setController(new GameController(new GameInteractor(presenter)));
+        BoardPresenter boardPresenter = new BoardPresenter(board);
+        view.setController(new GameController(new GameInteractor(presenter, boardPresenter)));
     }
 }

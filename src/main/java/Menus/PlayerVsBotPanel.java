@@ -46,6 +46,7 @@ public class PlayerVsBotPanel extends JPanel {
     GameViewModel model = new GameViewModel();
     BoardViewModel board = new BoardViewModel();
     GameView view = new GameView(model);
+    board.addListener(view);
     GamePresenter presenter = new GamePresenter(model);
     BoardPresenter boardPresenter = new BoardPresenter(board);
     String difficulty = dropdown.getSelectedItem().toString();
