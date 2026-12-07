@@ -1,7 +1,7 @@
 package Game.use_cases;
 
 import Game.entities.Bot.Bot;
-import Game.entities.Bot.StrategicBot;
+import Game.entities.Bot.BotFactory;
 import Game.entities.Game;
 
 import java.util.concurrent.TimeUnit;
@@ -9,12 +9,24 @@ import java.util.concurrent.TimeUnit;
 public class BotGameInteractor implements GameInputBoundary {
     private final Game game;
     private final GameOutputBoundary gamePresenter;
+    private final BoardOutputBoundary boardPresenter;
     private final Bot bot;
 
-    public BotGameInteractor(GameOutputBoundary gamePresenter) {
+    public BotGameInteractor(GameOutputBoundary gamePresenter, String difficulty) {
         this.gamePresenter = gamePresenter;
+        this.boardPresenter = null;
         this.game = new Game();
-        this.bot = new StrategicBot(2);
+        BotFactory botbuilder = new BotFactory();
+        this.bot = botbuilder.build(difficulty, 2);
+    }
+
+    public BotGameInteractor(
+            BoardOutputBoundary boardOutputBoundary, GameOutputBoundary gamePresenter, String difficulty) {
+        this.gamePresenter = gamePresenter;
+        this.boardPresenter = boardOutputBoundary;
+        this.game = new Game();
+        BotFactory botbuilder = new BotFactory();
+        this.bot = botbuilder.build(difficulty, 2);
     }
 
     @Override
@@ -51,19 +63,16 @@ public class BotGameInteractor implements GameInputBoundary {
 
     @Override
     public void undo() {
+        if (boardPresenter == null) {
+            System.err.println("Board presenter is null");
+            return;
+        }
         // bot move
-        Move undonemove = game.undo();
-        if (undonemove == null) {
-            return;
-        }
-        GameOutputData gameOutputData = new GameOutputData(undonemove.row, undonemove.column, 0, 0);
-        gamePresenter.prepareView(gameOutputData);
+        game.undo();
         // player move
-        undonemove = game.undo(); // player move
-        if (undonemove == null) {
-            return;
-        }
-        gameOutputData = new GameOutputData(undonemove.row, undonemove.column, 0, 0);
-        gamePresenter.prepareView(gameOutputData);
+        game.undo();
+
+        BoardOutputDecorator boardOutput = new BoardOutputDecorator(game.getBoard(), game.getTurn());
+        boardPresenter.prepareView(boardOutput);
     }
 }
