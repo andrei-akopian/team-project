@@ -1,7 +1,6 @@
 package Game.entities.Bot;
 
 import Game.entities.Board;
-import Game.use_cases.Move;
 
 import java.security.SecureRandom;
 
@@ -11,9 +10,9 @@ public class RandomBot extends BaseBot {
     }
 
     @Override
-    public Move calculateMove(Board board) {
-        Move candidate = randomMove(board.BOARD_SIZE);
-        while (board.getTile(candidate) != 0) {
+    public int[] calculateMove(Board board) {
+        int[] candidate = randomMove(board.BOARD_SIZE);
+        while (board.getTile(candidate[0], candidate[1]) != 0) {
             candidate = randomMove(board.BOARD_SIZE);
         }
         return candidate;
@@ -23,9 +22,9 @@ public class RandomBot extends BaseBot {
         return new SecureRandom().nextInt(max - min) + min;
     }
 
-    private static Move randomMove(int board_size) {
+    private static int[] randomMove(int board_size) {
         int row = randomInt(0, board_size);
         int column = randomInt(0, board_size);
-        return new Move(row, column);
+        return new int[]{row, column};
     }
 }

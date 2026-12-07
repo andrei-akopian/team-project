@@ -8,7 +8,7 @@ import java.util.ArrayList;
 public class BoardExporter {
     public static ObjectMapper jsonMoveHistory(Board board) {
         ObjectMapper mapper = new ObjectMapper();
-        ArrayList<Move> moves = board.getMoveHistory();
+        ArrayList<int[]> moves = board.getMoveHistory();
         return mapper;
     }
 }

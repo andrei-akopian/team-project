@@ -1,7 +1,7 @@
 package Game.entities;
 
 import Menus.AppConfig;
-import Game.use_cases.Move;
+
 import java.util.ArrayList;
 
 public class Board {
@@ -9,7 +9,7 @@ public class Board {
     public final int WIN_THRESHOLD = AppConfig.getInt("win_threshold");
     private final int[][] boardState;
     private int winner = 0;
-    private ArrayList<Move> moves;
+    private ArrayList<int[]> moves;
     /*
     0 is no player / empty tile
     1 means there is a player 1 stone at that tile, 2 means there is a player 2 stone at that tile.
@@ -38,16 +38,8 @@ public class Board {
         return boardState[row][column];
     }
 
-    public int getTile(Move move) {
-        return getTile(move.row, move.column);
-    }
-
     public boolean tileIsEmpty(int row, int column) {
         return boardState[row][column] == 0;
-    }
-
-    public boolean tileIsEmpty(Move move) {
-        return tileIsEmpty(move.row, move.column);
     }
 
     public boolean hasEmptyTiles() {
@@ -65,21 +57,21 @@ public class Board {
         return !hasEmptyTiles() && getWinner() == 0;
     }
 
-    public boolean makeMove(Move move, int player) {
+    public boolean makeMove(int r, int c, int player) {
         if (player != 1 && player != 2) {
             return false;
         }
-        if (!inBounds(move.row, move.column)) {
+        if (!inBounds(r, c)) {
             return false;
         }
-        if (boardState[move.row][move.column] != 0) {
+        if (boardState[r][c] != 0) {
             return false;
         }
-        boardState[move.row][move.column] = player;
-        if (checkWin(move.row, move.column, player)) {
+        boardState[r][c] = player;
+        if (checkWin(r, c, player)) {
             winner = player;
         }
-        moves.add(move);
+        moves.add(new int[]{r,c});
         return true;
     }
 
@@ -117,11 +109,11 @@ public class Board {
         return max == WIN_THRESHOLD;
     }
 
-    public Move undo() {
+    public int[] undo() {
         if (!moves.isEmpty()) {
-            Move lastmove = moves.removeLast();
+            int[] lastmove = moves.removeLast();
             winner = 0;
-            boardState[lastmove.row][lastmove.column] = 0;
+            boardState[lastmove[0]][lastmove[1]] = 0;
             return lastmove;
         }
         return null;
@@ -130,10 +122,10 @@ public class Board {
     /**
      * @return return a copy of move history (mutability safe)
      */
-    public ArrayList<Move> getMoveHistory() {
-        ArrayList<Move> moves_copy = new ArrayList<>();
-        for (Move move : moves) {
-            moves_copy.add(move.copy());
+    public ArrayList<int[]> getMoveHistory() {
+        ArrayList<int[]> moves_copy = new ArrayList<>();
+        for (int[] move : moves) {
+            moves_copy.add(move.clone());
         }
         return moves_copy;
     }

@@ -1,7 +1,8 @@
 package Game.entities;
 
 import Game.entities.GameMemento.Caretaker;
-import Game.use_cases.Move;
+
+import java.util.ArrayList;
 
 public class Game {
     private int turn;
@@ -18,10 +19,10 @@ public class Game {
         return turn;
     }
 
-    public void playerInput(Move move) {
+    public void playerInput(int r, int c) {
         caretaker.save(this); // save previous board state
 
-        board.makeMove(move, turn);
+        board.makeMove(r, c , turn);
         flipTurn();
     }
 
@@ -33,9 +34,11 @@ public class Game {
         }
     }
 
-    public Move undo() {
+    public int[] undo() {
+        ArrayList<int[]> moveHistory = board.getMoveHistory();
+        int[] undoneMove = moveHistory.isEmpty() ? null : moveHistory.get(moveHistory.size() - 1);
         caretaker.undo(this);
-        return null;
+        return undoneMove;
     }
 
     public void restore(Board board, int turn) {

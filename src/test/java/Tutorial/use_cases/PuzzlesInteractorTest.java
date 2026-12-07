@@ -2,6 +2,8 @@ package Tutorial.use_cases;
 
 import Game.use_cases.GameOutputBoundary;
 import Game.use_cases.GameOutputData;
+import Game.use_cases.BoardOutputBoundary;
+import Game.use_cases.BoardOutputDecorator;
 import Game.use_cases.Move;
 import Tutorial.entities.Puzzle;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,7 +29,7 @@ class PuzzlesInteractorTest {
                 new Move[]{new Move(0, 0), new Move(0, 1)},
                 new Move[]{});
 
-        new PuzzlesInteractor(puzzle, presenter).initialisePosition();
+        new PuzzlesInteractor(puzzle, presenter, presenter).initialisePosition();
 
         assertEquals(2, presenter.results.size());
         assertOutput(presenter.results.get(0), 0, 0, 1, 0);
@@ -39,7 +41,7 @@ class PuzzlesInteractorTest {
         PuzzlesInteractor interactor = interactor(
                 new Move[]{}, new Move[]{new Move(1, 1), new Move(1, 2)});
 
-        interactor.execute(new Move(8, 8));
+        interactor.execute(8, 8);
 
         assertTrue(presenter.results.isEmpty());
         interactor.undo();
@@ -52,7 +54,7 @@ class PuzzlesInteractorTest {
                 new Move[]{},
                 new Move[]{new Move(1, 1), new Move(1, 2)});
 
-        interactor.execute(new Move(1, 1));
+        interactor.execute(1, 1);
 
         assertEquals(2, presenter.results.size());
         assertOutput(presenter.results.get(0), 1, 1, 1, 0);
@@ -65,8 +67,8 @@ class PuzzlesInteractorTest {
                 new Move[]{},
                 new Move[]{new Move(1, 1)});
 
-        interactor.execute(new Move(1, 1));
-        interactor.execute(new Move(2, 2));
+        interactor.execute(1, 1);
+        interactor.execute(2, 2);
 
         assertEquals(1, presenter.results.size());
         assertOutput(presenter.results.get(0), 1, 1, 1, 0);
@@ -78,14 +80,14 @@ class PuzzlesInteractorTest {
                 new Move[]{},
                 new Move[]{new Move(1, 1), new Move(1, 2)});
 
-        interactor.execute(new Move(1, 1));
+        interactor.execute(1, 1);
         interactor.undo();
 
         assertEquals(2, presenter.results.size());
         assertOutput(presenter.results.get(0), 1, 1, 1, 0);
         assertOutput(presenter.results.get(1), 1, 2, 2, 0);
 
-        interactor.execute(new Move(1, 1));
+        interactor.execute(1, 1);
         assertEquals(2, presenter.results.size());
     }
 
@@ -100,7 +102,7 @@ class PuzzlesInteractorTest {
     }
 
     private PuzzlesInteractor interactor(Move[] start, Move[] moves) {
-        return new PuzzlesInteractor(puzzle(start, moves), presenter);
+        return new PuzzlesInteractor(puzzle(start, moves), presenter, presenter);
     }
 
     private Puzzle puzzle(Move[] start, Move[] moves) {
@@ -118,12 +120,16 @@ class PuzzlesInteractorTest {
         assertEquals(winner, output.getWinner());
     }
 
-    private static class RecordingPresenter implements GameOutputBoundary {
+    private static class RecordingPresenter implements GameOutputBoundary, BoardOutputBoundary {
         private final List<GameOutputData> results = new ArrayList<>();
 
         @Override
         public void prepareView(GameOutputData gameOutputData) {
             results.add(gameOutputData);
+        }
+
+        @Override
+        public void prepareView(BoardOutputDecorator boardOutputDecorator) {
         }
     }
 }

@@ -1,7 +1,6 @@
 package Game.entities.Bot;
 
 import Game.entities.Board;
-import Game.use_cases.Move;
 
 /**
  * A bot with the following strategy
@@ -15,10 +14,10 @@ public class ReactiveBot extends RandomBot {
   }
 
   @Override
-  public Move calculateMove(Board board) {
+  public int[] calculateMove(Board board) {
     BoardAnalyzer boardAnalyzer = new BoardAnalyzer(board);
     // 1. If bot is about to win, it makes the move
-    Move candidate = boardAnalyzer.findWinningMove(getPlayerId());
+    int[] candidate = boardAnalyzer.findWinningMove(getPlayerId());
     if (candidate != null) {
       return candidate;
     }

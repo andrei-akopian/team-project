@@ -1,6 +1,5 @@
 package Game.entities.Bot;
 
-import Game.use_cases.Move;
 import Game.entities.Board;
 
 import java.util.ArrayList;
@@ -13,14 +12,13 @@ public class BoardAnalyzer {
   }
 
   /**
-   * @return Move if a winning move exists, null otherwise.
+   * @return row and column of a winning move, or null if none exists.
    */
-  public Move findWinningMove(int player) {
+  public int[] findWinningMove(int player) {
     for (int row = 0; row < board.BOARD_SIZE; row++) {
       for (int column = 0; column < board.BOARD_SIZE; column++) {
-        Move move = new Move(row, column);
-        if (board.tileIsEmpty(move) && isMoveWinning(move, player)) {
-          return move;
+        if (board.tileIsEmpty(row, column) && isMoveWinning(row, column, player)) {
+          return new int[]{row, column};
         }
       }
     }
@@ -28,29 +26,30 @@ public class BoardAnalyzer {
   }
 
   /**
-   * @return Move if a winning move exists, null otherwise.
+   * @return row and column of a fork move, or null if none exists.
    */
-  public Move findForkMove(int player) {
+  public int[] findForkMove(int player) {
     // trivially, if winning move exists, no forking is necessary.
-    Move candidate = findWinningMove(player);
+    int[] candidate = findWinningMove(player);
     if (candidate != null) {
       return candidate;
     }
     // otherwise search for a proper fork
     for (int row = 0; row < board.BOARD_SIZE; row++) {
       for (int column = 0; column < board.BOARD_SIZE; column++) {
-        Move move = new Move(row, column);
-        if (board.tileIsEmpty(move) && tileIsFork(move, player)) {
-          return move;
+        if (board.tileIsEmpty(row, column) && tileIsFork(row, column, player)) {
+          return new int[]{row, column};
         }
       }
     }
     return null;
   }
 
-  public boolean tileIsFork(Move move, int player) {
-    board.makeMove(move, player);
-    ArrayList<Move> moves = findAllWinningMoves(player);
+  public boolean tileIsFork(int row, int column, int player) {
+    if (!board.makeMove(row, column, player)) {
+      return false;
+    }
+    ArrayList<int[]> moves = findAllWinningMoves(player);
     board.undo();
     return moves.size() >= 2;
   }
@@ -58,13 +57,12 @@ public class BoardAnalyzer {
   /**
    * @return Return list of winning moves
    */
-  public ArrayList<Move> findAllWinningMoves(int player) {
-    ArrayList<Move> winningMoves = new ArrayList<>();
+  public ArrayList<int[]> findAllWinningMoves(int player) {
+    ArrayList<int[]> winningMoves = new ArrayList<>();
     for (int row = 0; row < board.BOARD_SIZE; row++) {
       for (int column = 0; column < board.BOARD_SIZE; column++) {
-        Move move = new Move(row, column);
-        if (board.tileIsEmpty(move) && isMoveWinning(move, player)) {
-          winningMoves.add(move);
+        if (board.tileIsEmpty(row, column) && isMoveWinning(row, column, player)) {
+          winningMoves.add(new int[]{row, column});
         }
       }
     }
@@ -78,9 +76,11 @@ public class BoardAnalyzer {
    * @param player
    * @return
    */
-  public boolean emulateMove(Move move, int player) {
-    boolean success = board.makeMove(move, player);
-    board.undo();
+  public boolean emulateMove(int row, int column, int player) {
+    boolean success = board.makeMove(row, column, player);
+    if (success) {
+      board.undo();
+    }
     return success;
   }
 
@@ -91,8 +91,10 @@ public class BoardAnalyzer {
    * @param player
    * @return
    */
-  public boolean isMoveWinning(Move move, int player) {
-    board.makeMove(move, player);
+  public boolean isMoveWinning(int row, int column, int player) {
+    if (!board.makeMove(row, column, player)) {
+      return false;
+    }
     boolean player_won = board.getWinner() == player;
     board.undo();
     return player_won;
