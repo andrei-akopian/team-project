@@ -1,12 +1,16 @@
 package Game.entities;
 
+import Game.entities.GameMomento.Caretaker;
+import Game.entities.GameMomento.Momento;
 import Game.use_cases.Move;
 
 public class Game {
     private int turn;
-    private final Board board;
+    private Board board;
+    private Caretaker caretaker;
 
     public Game() {
+        caretaker = new Caretaker();
         board = new Board();
         turn = 1;
     }
@@ -18,6 +22,7 @@ public class Game {
     public void playerInput(Move move) {
         board.makeMove(move, turn);
         flipTurn();
+        caretaker.save(this);
     }
 
     private void flipTurn() {
@@ -28,12 +33,13 @@ public class Game {
         }
     }
 
-    public Move undo() {
-        Move undonemove = board.undo();
-        if (undonemove != null) {
-            flipTurn();
-        }
-        return undonemove;
+    public void undo() {
+        caretaker.undo(this);
+    }
+
+    public void restore(Momento momento) {
+        this.board = momento.getBoard();
+        this.turn = momento.getTurn();
     }
 
     public int getWinner() {
