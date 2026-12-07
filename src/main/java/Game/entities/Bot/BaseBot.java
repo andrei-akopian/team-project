@@ -6,7 +6,7 @@ import Game.use_cases.Move;
 /**
  * The base class for a bot. It handles everything except making moves.
  */
-public class BaseBot implements Bot {
+public abstract class BaseBot implements Bot {
   private int playerid;
   public BaseBot(int playerid) {
     this.playerid = playerid;

@@ -1,12 +1,15 @@
 package Game.entities;
 
+import Game.entities.GameMemento.Caretaker;
 import Game.use_cases.Move;
 
 public class Game {
     private int turn;
-    private final Board board;
+    private Board board;
+    private Caretaker caretaker;
 
     public Game() {
+        caretaker = new Caretaker();
         board = new Board();
         turn = 1;
     }
@@ -16,6 +19,8 @@ public class Game {
     }
 
     public void playerInput(Move move) {
+        caretaker.save(this); // save previous board state
+
         board.makeMove(move, turn);
         flipTurn();
     }
@@ -29,11 +34,13 @@ public class Game {
     }
 
     public Move undo() {
-        Move undonemove = board.undo();
-        if (undonemove != null) {
-            flipTurn();
-        }
-        return undonemove;
+        caretaker.undo(this);
+        return null;
+    }
+
+    public void restore(Board board, int turn) {
+        this.board = board;
+        this.turn = turn;
     }
 
     public int getWinner() {
