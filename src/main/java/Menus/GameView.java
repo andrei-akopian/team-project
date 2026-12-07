@@ -1,7 +1,12 @@
 package Menus;
 
 
-import Game.interface_adapters.*;
+import Game.interface_adapters.BoardPresenter;
+import Game.interface_adapters.GameController;
+import Game.interface_adapters.GamePresenter;
+import Game.interface_adapters.DrawingPanel;
+import Game.interface_adapters.BoardViewModel;
+import Game.interface_adapters.GameViewModel;
 import Game.use_cases.GameInputBoundary;
 import Game.use_cases.GameInteractor;
 

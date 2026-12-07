@@ -50,10 +50,10 @@ public class Board {
         return tileIsEmpty(move.row, move.column);
     }
 
-    public boolean hasEmptyTiles(){
+    public boolean hasEmptyTiles() {
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int column = 0; column < BOARD_SIZE; column++) {
-                if(boardState[row][column] == 0){
+                if (boardState[row][column] == 0) {
                     return true;
                 }
             }

@@ -71,7 +71,7 @@ public class HeuristicBoardAnalyzer extends BoardAnalyzer {
           max_counter = 1;
         } else if (board.tileIsEmpty(row, column) && heuristicBoard[row][column] == max) {
           max_counter += 1;
-          if (Math.random()*max_counter < 1) {
+          if (Math.random() * max_counter < 1) {
             move = new Move(row, column);
           }
         }
