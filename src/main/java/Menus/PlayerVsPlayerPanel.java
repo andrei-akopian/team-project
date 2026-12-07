@@ -7,6 +7,10 @@ import Game.interface_adapters.GamePresenter;
 import Game.interface_adapters.GameViewModel;
 import Game.use_cases.GameInteractor;
 
+import MatchHistory.data_access.JsonMatchHistoryDAO;
+import MatchHistory.interface_adapters.MatchRecorder;
+import interface_adapter.login.LoginViewModel;
+
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -17,7 +21,10 @@ import java.awt.Dimension;
 import java.awt.Font;
 
 public class PlayerVsPlayerPanel extends JPanel {
-    public PlayerVsPlayerPanel() {
+    private final LoginViewModel loginViewModel;
+
+    public PlayerVsPlayerPanel(LoginViewModel loginViewModel)  {
+        this.loginViewModel = loginViewModel;
         setLayout(new BoxLayout(this,  BoxLayout.Y_AXIS));
 
         JLabel title = new JLabel("Player vs. Player");
@@ -45,6 +52,8 @@ public class PlayerVsPlayerPanel extends JPanel {
         GameView view = new GameView(model);
         board.addListener(view);
         GamePresenter presenter = new GamePresenter(model);
+        model.addListener(new MatchRecorder(new JsonMatchHistoryDAO(),
+                loginViewModel, "Player vs. Player", "Player 2"));
         BoardPresenter boardPresenter = new BoardPresenter(board);
         view.setController(new GameController(new GameInteractor(presenter, boardPresenter)));
     }
