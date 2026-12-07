@@ -6,7 +6,7 @@ public class Momento {
     private final Board board;
     private final int turn;
     public Momento(int turn, Board board) {
-      this.board = board;
+      this.board = board.copy();
       this.turn = turn;
     }
     public Board getBoard() {
