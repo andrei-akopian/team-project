@@ -2,7 +2,6 @@ package Tutorial.data;
 
 import Game.use_cases.Move;
 import Tutorial.entities.Puzzle;
-import Tutorial.interface_adaptors.PuzzlesAccessInterface;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

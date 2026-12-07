@@ -1,11 +1,11 @@
-package Game.entities.Gamememento;
+package Game.entities.GameMemento;
 
 import Game.entities.Board;
 
-public class memento {
+public class Memento {
     private final Board board;
     private final int turn;
-    public memento(int turn, Board board) {
+    public Memento(int turn, Board board) {
       this.board = board.copy();
       this.turn = turn;
     }

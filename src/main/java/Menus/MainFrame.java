@@ -13,7 +13,6 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.GridLayout;
 
-import Tutorial.data.PuzzlesData;
 import Tutorial.view.TutorialPanel;
 
 public class MainFrame extends JFrame {
