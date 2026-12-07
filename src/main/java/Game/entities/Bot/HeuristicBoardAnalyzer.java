@@ -59,14 +59,21 @@ public class HeuristicBoardAnalyzer extends BoardAnalyzer {
     }
   }
 
-  public Move maxEmptyPosition() {
+  public Move findHeuristicMove() {
     int max = Integer.MIN_VALUE;
+    int max_counter = 0;
     Move move = null;
     for (int row = 0; row < board.BOARD_SIZE; row++) {
       for (int column = 0; column < board.BOARD_SIZE; column++) {
         if (board.tileIsEmpty(row, column) && heuristicBoard[row][column] > max) {
           max = heuristicBoard[row][column];
           move = new Move(row, column);
+          max_counter = 1;
+        } else if (board.tileIsEmpty(row, column) && heuristicBoard[row][column] == max) {
+          max_counter += 1;
+          if (Math.random() * max_counter < 1) {
+            move = new Move(row, column);
+          }
         }
       }
     }

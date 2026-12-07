@@ -1,0 +1,43 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+interface Bot {
+    + Move calculateMove()
+}
+
+class BoardAnalyzer {
+    + Move findWinningMove()
+    + Move findForkMove()
+}
+
+class HeuristicBoardAnalyzer {
+    + HeuristicStrategy strategy
+    + Move findHeuristicMove()
+}
+
+interface HeuristicCalculator {
+}
+
+class LinearHeuristicCalculator implements HeuristicCalculator {
+    + int calculateHeuristic()
+}
+
+class ExpHeuristicDecorator implements HeuristicCalculator {
+    int exponent
+    HeuristicCalculator base_calculator
+    + int calculateHeuristic()
+}
+
+ExpHeuristicDecorator *-- LinearHeuristicCalculator
+
+class HeuristicStrategy {
+    - HeuristicCalculator calculator
+}
+
+HeuristicStrategy *-- HeuristicCalculator
+HeuristicBoardAnalyzer *-- HeuristicStrategy
+Bot *-- HeuristicBoardAnalyzer
+
+BoardAnalyzer <|- HeuristicBoardAnalyzer
+
+@enduml

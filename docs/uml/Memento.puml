@@ -1,0 +1,30 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class Board {
+    - int[][] boardState
+    + Board copy()
+}
+
+class Game {
+    - Board board
+    - int turn
+    - Caretaker caretaker
+    + undo()
+    + restore(Board board, int turn)
+}
+
+class Caretaker {
+    - Stack<Memento> history
+    + save(Game game)
+    + undo(Game game)
+}
+
+class Memento {
+    - Board board
+    - int turn
+    + Board getBoard()
+    + int getTurn()
+}
+
+@enduml

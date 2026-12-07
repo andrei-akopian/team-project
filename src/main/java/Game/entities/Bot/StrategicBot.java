@@ -39,6 +39,6 @@ public class StrategicBot extends RandomBot {
       return candidate;
     }
     // 5. Make a heuristically good move.
-     return boardAnalyzer.maxEmptyPosition();
+     return boardAnalyzer.findHeuristicMove();
   }
 }
