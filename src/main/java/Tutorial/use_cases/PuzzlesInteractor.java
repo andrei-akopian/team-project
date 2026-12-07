@@ -1,9 +1,6 @@
 package Tutorial.use_cases;
 import Game.entities.Game;
-import Game.use_cases.GameInputBoundary;
-import Game.use_cases.GameOutputBoundary;
-import Game.use_cases.GameOutputData;
-import Game.use_cases.Move;
+import Game.use_cases.*;
 import Tutorial.entities.Puzzle;
 
 public class PuzzlesInteractor implements GameInputBoundary {
@@ -11,12 +8,14 @@ public class PuzzlesInteractor implements GameInputBoundary {
     private final Puzzle puzzle;
     private final Move[] moves;
     private final GameOutputBoundary presenter;
+    private final BoardOutputBoundary boardPresenter;
     private int step = 0;
 
-    public PuzzlesInteractor(Puzzle puzzle, GameOutputBoundary presenter) {
+    public PuzzlesInteractor(Puzzle puzzle, GameOutputBoundary presenter, BoardOutputBoundary boardPresenter) {
         this.puzzle = puzzle;
         this.moves = puzzle.getMoves();
         this.presenter = presenter;
+        this.boardPresenter = boardPresenter;
     }
 
     /**
@@ -60,11 +59,9 @@ public class PuzzlesInteractor implements GameInputBoundary {
     public void undo() {
         if (step <= 0 || step == moves.length) { return; }
         step -= 2;
-        Move undonemove = game.undo();
-        GameOutputData gameOutputData = new GameOutputData(undonemove.row, undonemove.column, 0, 0);
-        presenter.prepareView(gameOutputData);
-        undonemove = game.undo();
-        gameOutputData = new GameOutputData(undonemove.row, undonemove.column, 0, 0);
-        presenter.prepareView(gameOutputData);
+        game.undo();
+        game.undo();
+        BoardOutputDecorator boardOutputDecorator = new BoardOutputDecorator(game.getBoard(),  game.getTurn());
+        boardPresenter.prepareView(boardOutputDecorator);
     }
 }

@@ -2,13 +2,12 @@ package Game.entities;
 
 import Menus.AppConfig;
 import Game.use_cases.Move;
-
 import java.util.ArrayList;
 
 public class Board {
     public final int BOARD_SIZE = AppConfig.getInt("board_size");
     public final int WIN_THRESHOLD = AppConfig.getInt("win_threshold");
-    private int[][] boardState;
+    private final int[][] boardState;
     private int winner = 0;
     private ArrayList<Move> moves;
     /*
@@ -105,7 +104,7 @@ public class Board {
 
     public Move undo() {
         if (!moves.isEmpty()) {
-            Move lastmove = moves.remove(moves.size() - 1);
+            Move lastmove = moves.removeLast();
             winner = 0;
             boardState[lastmove.row][lastmove.column] = 0;
             return lastmove;
@@ -134,5 +133,17 @@ public class Board {
             }
         }
         return newboard;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for  (int row = 0; row < BOARD_SIZE; row++) {
+            for  (int column = 0; column < BOARD_SIZE; column++) {
+                sb.append(boardState[row][column]);
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
     }
 }
