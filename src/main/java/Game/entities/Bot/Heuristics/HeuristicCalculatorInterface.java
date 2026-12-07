@@ -1,5 +1,5 @@
 package Game.entities.Bot.Heuristics;
 
 public interface HeuristicCalculatorInterface {
-  public int calculateHeuristic();
+  int calculateHeuristic(int[] directional_array, int position);
 }
