@@ -47,10 +47,10 @@ public class MainFrame extends JFrame {
         LoginView loginView = new LoginView(new LoginViewModel(), new SignupViewModel());
         AccountViewFactory.configure(loginView, apiBase);
         contentPanel.add(loginView, "LOGINVIEW");
-        contentPanel.add(new PlayerVsPlayerPanel(), "PLAYERPANEL");
         contentPanel.add(new TutorialPanel(new PuzzlesData().getPuzzles()), "TUTORIALPANEL");
-        contentPanel.add(new PlayerVsBotPanel(), "PLAYERBOTPANEL");
         contentPanel.add(MatchHistoryViewFactory.create(loginView.getLoginViewModel()), "MATCHHISTORYVIEW");
+        contentPanel.add(new PlayerVsPlayerPanel(loginView.getLoginViewModel()), "PLAYERPANEL");
+        contentPanel.add(new PlayerVsBotPanel(loginView.getLoginViewModel()), "PLAYERBOTPANEL");
 
         add(createNavigationPanel(loginView.getLoginViewModel()), BorderLayout.WEST);
         add(contentPanel, BorderLayout.CENTER);
