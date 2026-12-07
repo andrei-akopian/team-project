@@ -1,12 +1,11 @@
 package Game.entities;
 
-import Menus.AppConfig;
 
 import java.util.ArrayList;
 
 public class Board {
-    public final int BOARD_SIZE = AppConfig.getInt("board_size");
-    public final int WIN_THRESHOLD = AppConfig.getInt("win_threshold");
+    public final int BOARD_SIZE = 15;
+    public final int WIN_THRESHOLD = 5;
     private final int[][] boardState;
     private int winner = 0;
     private ArrayList<int[]> moves;
