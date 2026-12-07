@@ -1,12 +1,9 @@
 package Menus;
 
 
-import Game.interface_adapters.DrawingPanel;
-import Game.interface_adapters.GameController;
+import Game.interface_adapters.*;
 import Game.use_cases.GameInputBoundary;
 import Game.use_cases.GameInteractor;
-import Game.interface_adapters.GamePresenter;
-import Game.interface_adapters.GameViewModel;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -97,6 +94,31 @@ public class GameView extends JFrame implements GameViewModelListener {
         }
     }
 
+    public void setButtons(Color[][] colors, boolean[][] tilesEnabled) {
+        for (int row = 0; row < BOARD_SIZE; row++) {
+            for (int col = 0; col < BOARD_SIZE; col++) {
+                JButton button = buttons[row][col];
+                button.setBackground(colors[row][col]);
+                if (tilesEnabled[row][col]) {
+                    button.setOpaque(true);
+                    button.setContentAreaFilled(true);
+                    button.setEnabled(true);
+                } else {
+                    button.setOpaque(true);
+                    button.setEnabled(false);
+                }
+            }
+        }
+    }
+
+    public void onFullBoardUpdated(BoardViewModel boardViewModel) {
+        setButtons(boardViewModel.getButtonColors(), boardViewModel.getButtonEnabled());
+        container.setBackground(boardViewModel.getBgcolor());
+        if (boardViewModel.getWinner() != 0) {
+            handleWin(boardViewModel.getBgcolor(), boardViewModel.getStatusMessage());
+        }
+    }
+
     public void onBoardUpdated(GameViewModel gameViewModel) {
         JButton button = buttons[gameViewModel.getRow()][gameViewModel.getColumn()];
         button.setBackground(gameViewModel.getColor());
@@ -113,20 +135,16 @@ public class GameView extends JFrame implements GameViewModelListener {
         button.setOpaque(true);
         button.setEnabled(false);
 
-//        drawingpanel.repaint();
-
         if (gameViewModel.getWinner() != 0) {
-            handleWin(gameViewModel);
+            handleWin(gameViewModel.getBgcolor(), gameViewModel.getStatusMessage());
         } else {
             container.setBackground(gameViewModel.getBgcolor());
         }
     }
 
-    public void handleWin(GameViewModel gameViewModel) {
-        Color color = gameViewModel.getColor();
-        String text = gameViewModel.getStatusMessage();
-        setTitle(text);
-        System.out.println(text);
+    public void handleWin(Color color, String statusMessage) {
+        setTitle(statusMessage);
+        System.out.println(statusMessage);
         disableButtons();
     }
 

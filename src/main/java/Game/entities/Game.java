@@ -33,8 +33,9 @@ public class Game {
         }
     }
 
-    public void undo() {
+    public Move undo() {
         caretaker.undo(this);
+        return null;
     }
 
     public void restore(Momento momento) {
