@@ -20,11 +20,11 @@ public class GameInteractor implements GameInputBoundary {
     }
 
     @Override
-    public void execute(int row, int column) {
+    public void execute(Move move) {
         int player = game.getTurn();
-        game.playerInput(row, column);
+        game.playerInput(move.row, move.column);
         int winner = game.getWinner();
-        final GameOutputData gameOutputData = new GameOutputData(row, column, player, winner);
+        final GameOutputData gameOutputData = new GameOutputData(move.row, move.column, player, winner);
         gamePresenter.prepareView(gameOutputData);
     }
 

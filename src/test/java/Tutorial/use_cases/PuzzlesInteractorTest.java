@@ -41,7 +41,7 @@ class PuzzlesInteractorTest {
         PuzzlesInteractor interactor = interactor(
                 new Move[]{}, new Move[]{new Move(1, 1), new Move(1, 2)});
 
-        interactor.execute(8, 8);
+        interactor.execute(new Move(8, 8));
 
         assertTrue(presenter.results.isEmpty());
         interactor.undo();
@@ -54,7 +54,7 @@ class PuzzlesInteractorTest {
                 new Move[]{},
                 new Move[]{new Move(1, 1), new Move(1, 2)});
 
-        interactor.execute(1, 1);
+        interactor.execute(new Move(1, 1));
 
         assertEquals(2, presenter.results.size());
         assertOutput(presenter.results.get(0), 1, 1, 1, 0);
@@ -67,8 +67,8 @@ class PuzzlesInteractorTest {
                 new Move[]{},
                 new Move[]{new Move(1, 1)});
 
-        interactor.execute(1, 1);
-        interactor.execute(2, 2);
+        interactor.execute(new Move(1, 1));
+        interactor.execute(new Move(2, 2));
 
         assertEquals(1, presenter.results.size());
         assertOutput(presenter.results.get(0), 1, 1, 1, 0);
@@ -80,14 +80,14 @@ class PuzzlesInteractorTest {
                 new Move[]{},
                 new Move[]{new Move(1, 1), new Move(1, 2)});
 
-        interactor.execute(1, 1);
+        interactor.execute(new Move(1, 1));
         interactor.undo();
 
         assertEquals(2, presenter.results.size());
         assertOutput(presenter.results.get(0), 1, 1, 1, 0);
         assertOutput(presenter.results.get(1), 1, 2, 2, 0);
 
-        interactor.execute(1, 1);
+        interactor.execute(new Move(1, 1));
         assertEquals(2, presenter.results.size());
     }
 

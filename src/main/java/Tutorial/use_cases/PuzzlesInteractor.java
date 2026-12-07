@@ -27,17 +27,17 @@ public class PuzzlesInteractor implements GameInputBoundary {
      * generates the starting position of the puzzle
      */
     public void initialisePosition() {
-        for (Move move : puzzle.getStart()) { play(move.row, move.column); }
+        for (Move move : puzzle.getStart()) { play(move); }
     }
 
     /**
      * makes a move
      * @param m move
      */
-    private void play(int row, int column) {
+    private void play(Move move) {
         int player = game.getTurn();
-        game.playerInput(row, column);
-        presenter.prepareView(new GameOutputData(row, column, player, game.getWinner()));
+        game.playerInput(move.row, move.column);
+        presenter.prepareView(new GameOutputData(move.row, move.column, player, game.getWinner()));
     }
 
     /**
@@ -46,13 +46,13 @@ public class PuzzlesInteractor implements GameInputBoundary {
      * @param move user's move
      */
     @Override
-    public void execute(int row, int column) {
+    public void execute(Move move) {
         if (step >= moves.length) { return; }
-        if (row != moves[step].row || column != moves[step].column) { return; }
-        play(row, column);
+        if (move.row != moves[step].row || move.column != moves[step].column) { return; }
+        play(move);
         step++;
         if (step < moves.length) {
-            play(moves[step].row, moves[step].column);
+            play(moves[step]);
             step++;
         }
     }

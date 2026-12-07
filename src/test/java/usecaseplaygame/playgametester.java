@@ -7,6 +7,7 @@ import Game.use_cases.GameOutputData;
 import Game.use_cases.GameInteractor;
 import Game.use_cases.BoardOutputBoundary;
 import Game.use_cases.BoardOutputDecorator;
+import Game.use_cases.Move;
 import org.junit.Test;
 
 import java.util.ArrayList;
@@ -148,8 +149,8 @@ public class playgametester {
         RecordingOutputBoundary output = new RecordingOutputBoundary();
         GameInteractor interactor = new GameInteractor(output, output);
 
-        interactor.execute(4, 5);
-        interactor.execute(4, 6);
+        interactor.execute(new Move(4, 5));
+        interactor.execute(new Move(4, 6));
 
         assertEquals(2, output.results.size());
         assertOutput(output.results.get(0), 4, 5, 1, 0);
@@ -161,10 +162,10 @@ public class playgametester {
         RecordingOutputBoundary output = new RecordingOutputBoundary();
         GameInteractor interactor = new GameInteractor(output, output);
 
-        interactor.execute(4, 5);
-        interactor.execute(4, 6);
+        interactor.execute(new Move(4, 5));
+        interactor.execute(new Move(4, 6));
         interactor.undo();
-        interactor.execute(5, 5);
+        interactor.execute(new Move(5, 5));
 
         assertEquals(3, output.results.size());
         assertOutput(output.results.get(2), 5, 5, 2, 0);
@@ -175,9 +176,9 @@ public class playgametester {
         RecordingOutputBoundary output = new RecordingOutputBoundary();
         GameInteractor interactor = new GameInteractor(output, output);
         for (int column = 0; column < 5; column++) {
-            interactor.execute(7, column);
+            interactor.execute(new Move(7, column));
             if (column < 4) {
-                interactor.execute(8, column);
+                interactor.execute(new Move(8, column));
             }
         }
 

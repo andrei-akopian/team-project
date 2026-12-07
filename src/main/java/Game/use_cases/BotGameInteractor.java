@@ -30,11 +30,11 @@ public class BotGameInteractor implements GameInputBoundary {
     }
 
     @Override
-    public void execute(int row, int column) {
+    public void execute(Move move) {
         final int player = game.getTurn();
-        game.playerInput(row, column);
+        game.playerInput(move.row, move.column);
         final int winner = game.getWinner();
-        final GameOutputData gameOutputData = new GameOutputData(row, column, player, winner);
+        final GameOutputData gameOutputData = new GameOutputData(move.row, move.column, player, winner);
         gamePresenter.prepareView(gameOutputData);
         if (winner != 0) {
             return;
@@ -54,10 +54,11 @@ public class BotGameInteractor implements GameInputBoundary {
 
     public void botMove() {
         final int player = game.getTurn();
-        int[] move = bot.calculateMove(game.getBoard());
-        game.playerInput(move[0], move[1]);
+        int[] coordinates = bot.calculateMove(game.getBoard());
+        Move move = new Move(coordinates[0], coordinates[1]);
+        game.playerInput(move.row, move.column);
         final int winner = game.getWinner();
-        final GameOutputData gameOutputData = new GameOutputData(move[0], move[1], player, winner);
+        final GameOutputData gameOutputData = new GameOutputData(move.row, move.column, player, winner);
         gamePresenter.prepareView(gameOutputData);
     }
 
