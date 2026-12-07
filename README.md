@@ -113,6 +113,7 @@ Methods:
 - public int getTurn()
 - public int getWinner()
 - public board getBoard()
+- public void restore(Momento momento)
 
 ### Board (handles game logic, such as checking for wins)
 Instance Variables:
