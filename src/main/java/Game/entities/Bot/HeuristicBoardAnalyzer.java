@@ -59,7 +59,7 @@ public class HeuristicBoardAnalyzer extends BoardAnalyzer {
     }
   }
 
-  public Move maxEmptyPosition() {
+  public Move findHeuristicMove() {
     int max = Integer.MIN_VALUE;
     int max_counter = 0;
     Move move = null;
