@@ -102,7 +102,7 @@ public class PuzzlesData implements PuzzlesAccessInterface {
         coords[2][0] = 5; coords[2][1] = 7;
         coords[3][0] = 4; coords[3][1] = 6;
         coords[4][0] = 5; coords[4][1] = 8;
-        coords[5][0] = 7; coords[5][1] = 8;
+        coords[5][0] = 5; coords[5][1] = 4;
         coords[6][0] = 5; coords[6][1] = 10;
         coords[7][0] = 6; coords[7][1] = 9;
         coords[8][0] = 8; coords[8][1] = 8;
