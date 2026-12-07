@@ -39,9 +39,9 @@ public class Game {
         return null;
     }
 
-    public void restore(Momento momento) {
-        this.board = momento.getBoard();
-        this.turn = momento.getTurn();
+    public void restore(Board board, int turn) {
+        this.board = board;
+        this.turn = turn;
     }
 
     public int getWinner() {

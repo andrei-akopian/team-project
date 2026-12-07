@@ -33,6 +33,7 @@ public class PlayerVsPlayerPanel extends JPanel {
         GameViewModel model = new GameViewModel();
         BoardViewModel board = new BoardViewModel();
         GameView view = new GameView(model);
+        board.addListener(view);
         GamePresenter presenter = new GamePresenter(model);
         BoardPresenter boardPresenter = new BoardPresenter(board);
         view.setController(new GameController(new GameInteractor(presenter, boardPresenter)));

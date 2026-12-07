@@ -19,9 +19,9 @@ public class Caretaker {
   public void undo(Game game) {
     if (!history.isEmpty()) {
       Momento momento = history.pop();
-      game.restore(momento);
+      game.restore(momento.getBoard(), momento.getTurn());
     } else {
-      game.restore(emptyBoard);
+      game.restore(emptyBoard.getBoard(), emptyBoard.getTurn());
     }
   }
 }
