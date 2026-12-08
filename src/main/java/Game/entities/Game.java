@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class Game {
     private int turn;
     private Board board;
-    private Caretaker caretaker;
+    private final Caretaker caretaker;
 
     public Game() {
         caretaker = new Caretaker();
@@ -22,7 +22,7 @@ public class Game {
     public void playerInput(int r, int c) {
         caretaker.save(this); // save previous board state
 
-        board.makeMove(r, c , turn);
+        board.makeMove(r, c, turn);
         flipTurn();
     }
 
@@ -36,7 +36,7 @@ public class Game {
 
     public int[] undo() {
         ArrayList<int[]> moveHistory = board.getMoveHistory();
-        int[] undoneMove = moveHistory.isEmpty() ? null : moveHistory.get(moveHistory.size() - 1);
+        int[] undoneMove = moveHistory.isEmpty() ? null : moveHistory.getLast();
         caretaker.undo(this);
         return undoneMove;
     }

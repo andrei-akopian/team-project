@@ -3,9 +3,17 @@ package MatchHistory.interface_adapters.replay;
 import Game.use_cases.Move;
 import Menus.AppConfig;
 
-import javax.swing.*;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JButton;
+import javax.swing.SwingConstants;
+import javax.swing.JPanel;
 import javax.swing.border.LineBorder;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.awt.Dimension;
+import java.awt.Color;
+import java.awt.FlowLayout;
 import java.util.List;
 
 public class ReplayView extends JFrame implements ReplayViewModelListener {

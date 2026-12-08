@@ -4,7 +4,7 @@ import MatchHistory.entities.Match;
 import MatchHistory.use_cases.MatchHistoryDataAccessInterface;
 import java.util.List;
 
-public class ViewHistoryInteractor implements ViewHistoryInputBoundary{
+public class ViewHistoryInteractor implements ViewHistoryInputBoundary {
     private final MatchHistoryDataAccessInterface dataAccess;
     private final ViewHistoryOutputBoundary presenter;
 

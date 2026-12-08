@@ -1,9 +1,7 @@
 package Tutorial.view;
 
 import Tutorial.entities.Puzzle;
-import Tutorial.interface_adaptors.PuzzlesAccessInterface;
 import Tutorial.interface_adaptors.PuzzlesAccessUseCase;
-import Tutorial.use_cases.PuzzlesGetter;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
