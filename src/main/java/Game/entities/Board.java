@@ -7,7 +7,7 @@ public class Board {
     public final int BOARD_SIZE = 15;
     public final int WIN_THRESHOLD = 5;
     private final int[][] boardState;
-    private int winner = 0;
+    private int winner;
     private ArrayList<int[]> moves;
     /*
     0 is no player / empty tile
@@ -52,9 +52,9 @@ public class Board {
         return false;
     }
 
-    public boolean isDraw() {
-        return !hasEmptyTiles() && getWinner() == 0;
-    }
+//    public boolean isDraw() {
+//        return !hasEmptyTiles() && getWinner() == 0;
+//    }
 
     public boolean makeMove(int r, int c, int player) {
         if (player != 1 && player != 2) {
@@ -81,13 +81,10 @@ public class Board {
      * @return whether player has a winning combination with the specified tile.
      */
     public boolean checkWin(int row, int column, int player) {
-        if (checkDirection(row, column, 0, 1, player) ||
-                checkDirection(row, column, 1, 0, player) ||
-                checkDirection(row, column, 1, 1, player) ||
-                checkDirection(row, column, -1, 1, player)) {
-            return true;
-        }
-        return false;
+      return checkDirection(row, column, 0, 1, player) ||
+              checkDirection(row, column, 1, 0, player) ||
+              checkDirection(row, column, 1, 1, player) ||
+              checkDirection(row, column, -1, 1, player);
     }
 
     public boolean checkDirection(int row, int column, int dx, int dy, int player) {
@@ -134,9 +131,7 @@ public class Board {
         newboard.winner = winner;
         newboard.moves = getMoveHistory();
         for (int row = 0; row < BOARD_SIZE; row++) {
-            for (int column = 0; column < BOARD_SIZE; column++) {
-                newboard.boardState[row][column] = boardState[row][column];
-            }
+          System.arraycopy(boardState[row], 0, newboard.boardState[row], 0, BOARD_SIZE);
         }
         return newboard;
     }

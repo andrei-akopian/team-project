@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 public class PuzzlesGetter implements PuzzlesAccessUseCase {
-    private PuzzlesAccessInterface puzzles;
+    private final PuzzlesAccessInterface puzzles;
 
     public PuzzlesGetter(PuzzlesAccessInterface puzzles) {
         this.puzzles = puzzles;
