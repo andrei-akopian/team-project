@@ -12,7 +12,15 @@
 ## Project Description
 ### Game
 
-Five in a row game, where the goal is to get exactly 5 in a row on a 15x15 board (similar to tic tac toe).
+Five in a row game. Two players place alternating black and white pieces on a 15x15 grid board. First player to get 5 in a row wins  (similar to tic tac toe).
+
+<div style="text-align: center">
+  <img src="docs/images/screenshot1.png" width="355" />
+  <img src="docs/images/screenshot2.png" width="355" />
+  <img src="docs/images/screenshot4.png" width="355" />
+  <img src="docs/images/screenshot5.png" width="355" />
+  <img src="docs/images/screenshot3.png" width="355" />
+</div>
 
 ---
 ## User Stories
