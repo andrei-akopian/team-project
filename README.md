@@ -166,12 +166,15 @@ Methods:
 
 ---
 ## How to Run
-[Instructions for running the program.]
 
 ```
 mvn install
-run src/main/java/Menus/MainFrame.java
+mvn compile exec:java
 ```
+
+Then run `src/main/java/Menus/MainFrame.java`
+
+### How to Check Styling
 
 ```
 mvn checkstyle:check

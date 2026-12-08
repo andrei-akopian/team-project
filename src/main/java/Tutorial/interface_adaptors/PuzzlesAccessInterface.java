@@ -6,5 +6,5 @@ import java.util.List;
 import java.util.Map;
 
 public interface PuzzlesAccessInterface {
-    public Map<String, List<Puzzle>> getPuzzles();
+    Map<String, List<Puzzle>> getPuzzles();
 }

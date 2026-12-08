@@ -70,7 +70,7 @@ public class Board {
         if (checkWin(r, c, player)) {
             winner = player;
         }
-        moves.add(new int[]{r,c});
+        moves.add(new int[]{r, c});
         return true;
     }
 

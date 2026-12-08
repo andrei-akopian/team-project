@@ -1,6 +1,5 @@
 package Tutorial.use_cases;
 
-import Tutorial.data.PuzzlesData;
 import Tutorial.entities.Puzzle;
 import Tutorial.interface_adaptors.PuzzlesAccessInterface;
 import Tutorial.interface_adaptors.PuzzlesAccessUseCase;

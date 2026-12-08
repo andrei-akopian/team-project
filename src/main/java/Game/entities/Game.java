@@ -22,7 +22,7 @@ public class Game {
     public void playerInput(int r, int c) {
         caretaker.save(this); // save previous board state
 
-        board.makeMove(r, c , turn);
+        board.makeMove(r, c, turn);
         flipTurn();
     }
 
