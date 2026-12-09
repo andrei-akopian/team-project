@@ -15,11 +15,15 @@
 Five in a row game. Two players place alternating black and white pieces on a 15x15 grid board. First player to get 5 in a row wins  (similar to tic tac toe).
 
 <div style="text-align: center">
-  <img alt="shows game board" src="docs/images/screenshot1.png" width="355" />
-  <img alt="tutorial panel" src="docs/images/screenshot2.png" width="355" />
-  <img alt="login panel" src="docs/images/screenshot4.png" width="355" />
-  <img alt="match history panel" src="docs/images/screenshot5.png" width="355" />
-  <img alt="match replay view" src="docs/images/screenshot3.png" width="355" />
+  <img alt="shows game board" src="docs/images/login.png" width="355" />
+  <img alt="tutorial panel" src="docs/images/tutorial.png" width="355" />
+  <img alt="match history panel" src="docs/images/playervsbot.png" width="355" />
+  <img alt="match replay view" src="docs/images/playervsplayer.png" width="355" />
+  <img alt="login panel" src="docs/images/history.png" width="355" />
+</div>
+<div style="text-align: center">
+  <img alt="match replay view" src="docs/images/game.png" width="355" />
+  <img alt="match replay view" src="docs/images/replay.png" width="355" />
 </div>
 
 ---

@@ -36,7 +36,7 @@ public class MainFrame extends JFrame {
      */
     public MainFrame(URI apiBase) {
         setTitle("My Application");
-        setSize(1000, 1000);
+        setSize(1000, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 

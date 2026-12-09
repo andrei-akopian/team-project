@@ -21,21 +21,24 @@ import java.util.Map;
 public class PuzzlesPanel extends JPanel {
     private final PuzzleOpener opener = new PuzzleOpener();
     private final PuzzlesAccessUseCase puzzlesAccess;
+    private final JPanel centeredPanel;
 
     /**
      * creates the panel where the user can access puzzles
      * */
     public PuzzlesPanel(PuzzlesAccessUseCase puzzlesAccess) {
         this.puzzlesAccess = puzzlesAccess;
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.centeredPanel = new JPanel();
+
         JLabel title = new JLabel("Puzzles", SwingConstants.CENTER);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
         JTextArea description = new JTextArea(
                 "Train to master the game by solving these puzzles! "
                         + "Find the unique optimal winning sequence of moves for black."
         );
+        description.setLineWrap(true);
+        description.setWrapStyleWord(true);
         description.setEditable(false);
-        description.setMaximumSize(description.getPreferredSize());
 
         JPanel puzzleSelection = new JPanel(new CardLayout());
         puzzleSelection.add(new JPanel(), "Select Level");
@@ -61,12 +64,20 @@ public class PuzzlesPanel extends JPanel {
         });
         levelSelection.setMaximumSize(levelSelection.getPreferredSize());
 
-        add(title);
-        add(description);
-        add(Box.createVerticalStrut(10));
-        add(levelSelection);
-        add(Box.createVerticalStrut(10));
-        add(puzzleSelection);
-        setBorder(BorderFactory.createEmptyBorder(0, 100, 300, 100));
+//        add(title);
+//        add(description);
+//        add(Box.createVerticalStrut(10));
+//        add(levelSelection);
+//        add(Box.createVerticalStrut(10));
+//        add(puzzleSelection);
+        centeredPanel.setLayout(new BoxLayout(centeredPanel, BoxLayout.Y_AXIS));
+        centeredPanel.add(title);
+        centeredPanel.add(description);
+        centeredPanel.add(Box.createVerticalStrut(10));
+        centeredPanel.add(levelSelection);
+        centeredPanel.add(Box.createVerticalStrut(10));
+        centeredPanel.add(puzzleSelection);
+        add(centeredPanel);
+        centeredPanel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
     }
 }
