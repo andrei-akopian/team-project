@@ -34,65 +34,90 @@ Five in a row game. Two players place alternating black and white pieces on a 15
 ## Use Cases
 ### 1. Login/logout/signup and save history
 Primary actor: player
+
 Preconditions: have account to login/ logged in to sign out/ no account to signup
+
 Trigger: Want to login/logout/signup
+
 Success outcome: action is performed and player sees correct menu
+
 Main Success Scenario: 
 - (login/signup) player enters their information
 - checks if players username exists/doesnt exist
 - checks if players password matches/checks if password and confirmation password match
 - player is logged in and is in the main menu
 - (signout) player is no longer in their account
+
 extensions:
 - if passwords dont match, it is rejected and displayed to the player
 ### 2. View match history and replays
 Primary actor: player
+
 Preconditions: have games played in the past and logged in
+
 Trigger: player wants to see their past games
+
 Success outcome: previous games are shown to the player
+
 Main Success Scenario: 
 - player opens the menu
 - the menu loads all the previous games information
 - the player clicks on a game to see the replay
 - all steps of the game are shown
+
 Extensions:
 - if no games are played, nothing is shown
 ### 3. Playing a game by making moves
 Primary actor: player
+
 Preconditions: player is in a game and the game is not over
+
 Trigger: Player wants to make a move
+
 Success outcome: A move is played on the board
+
 Main Success Scenario: 
 - Player clicks a cell they wish to make a move on
 - It is checked whether this move is allowed, or if the move is a winning move
 - a succesful move is relayed back to the player
 - The turn is then switched to the other player
+
 Extensions:
 - if the move is not allowed, nothing happens and the player can try again
 - if the move is a winning move, the player is told they won and they can no longer do anything
 ### 4. Play against Computer player making a move
 Primary actor: player
+
 Preconditions: player is in a game against a computer and the game is not over
+
 Trigger: Player finishes making a move
+
 Success outcome: A move is played by the computer
+
 Main Success Scenario: 
 - player finishes making their move
 - the computer decides on a move to make
 - the move is relayed back to the player
 - The turn is then switched to the player
+
 Extensions:
 - if the move is a winning move, the player is told they lost and they can no longer do anything
 ### 5. Use Tutorial
 Primary actor: player
+
 Preconditions: player is logged in
+
 Trigger: player wants to learn the game
+
 success outcome: opens tutorial game and completes the puzzle
+
 Main Success Scenario:
 - player selects difficulty
 - player selects puzzle
 - puzzle opens
 - player plays the correct moves
 - player wins the puzzle and that is displayed
+
 Extensions:
 - if the player makes an incorrect move, it is rejected and nothing happens
 
@@ -115,13 +140,13 @@ Instance Variables:
 - private Board board
 Methods:
 - public Game()
-- public void playerInput(Move move)
+- public void playerInput(int r, int c)
 - public void flipTurn()
-- public Move undo()
+- public int[] undo()
 - public int getTurn()
 - public int getWinner()
 - public board getBoard()
-- public void restore(memento memento)
+- public void restore(Board board, int turn)
 
 ### Board (handles game logic, such as checking for wins)
 Instance Variables:
@@ -129,7 +154,8 @@ Instance Variables:
 - public final int WIN_THRESHOLD
 - private int[][] boardState
 - private int winner
-- private ArrayList<Move> moves
+- private ArrayList<int[]> moves
+
 Methods:
 - public Board()
 - public boolean inBounds()
@@ -137,18 +163,20 @@ Methods:
 - public int getTile(int row, int column)
 - public boolean tileIsEmpty(int row, int column)
 - public boolean tileIsEmpty(Move move)
-- public boolean makeMove(Move move, int player)
+- public boolean makeMove(int r, int c, int player)
 - public boolean checkWin(int row, int column, int player)
 - public boolean checkDirection(int row, int column, int dx, int dy, int player)
-- public Move undo()
-- public ArrayList<Move> getMoveHistory()
+- public int[] undo()
+- public ArrayList<int[]> getMoveHistory()
 - public Board copy()
+- public String toString()
 ### Puzzle (defines the setup and solution of a puzzle for the tutorial)
 Instance Variables:
 - private final string name
 - private final string level
 - private final Move[] start
 - private final Move[] moves
+
 Methods:
 - public puzzle(string name, string level, Move[] start, Move[] moves)
 - public string getName()
