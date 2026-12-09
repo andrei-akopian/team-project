@@ -155,6 +155,7 @@ Instance Variables:
 - private int[][] boardState
 - private int winner
 - private ArrayList<int[]> moves
+
 Methods:
 - public Board()
 - public boolean inBounds()
@@ -175,6 +176,7 @@ Instance Variables:
 - private final string level
 - private final Move[] start
 - private final Move[] moves
+
 Methods:
 - public puzzle(string name, string level, Move[] start, Move[] moves)
 - public string getName()
