@@ -11,7 +11,7 @@ import Tutorial.entities.Puzzle;
 public class PuzzlesInteractor implements GameInputBoundary {
     private final Game game = new Game();
     private final Puzzle puzzle;
-    private final Move[] moves;
+    private final int[][] moves;
     private final GameOutputBoundary presenter;
     private final BoardOutputBoundary boardPresenter;
     private int step = 0;
@@ -27,17 +27,20 @@ public class PuzzlesInteractor implements GameInputBoundary {
      * generates the starting position of the puzzle
      */
     public void initialisePosition() {
-        for (Move move : puzzle.getStart()) { play(move); }
+        for (int[] coordinates : puzzle.getStart()) {
+            play(coordinates[0], coordinates[1]);
+        }
     }
 
     /**
      * makes a move
-     * @param m move
+     * @param row row of the move
+     * @param column column of the move
      */
-    private void play(Move move) {
+    private void play(int row, int column) {
         int player = game.getTurn();
-        game.playerInput(move.row, move.column);
-        presenter.prepareView(new GameOutputData(move.row, move.column, player, game.getWinner()));
+        game.playerInput(row, column);
+        presenter.prepareView(new GameOutputData(row, column, player, game.getWinner()));
     }
 
     /**
@@ -48,11 +51,11 @@ public class PuzzlesInteractor implements GameInputBoundary {
     @Override
     public void execute(Move move) {
         if (step >= moves.length) { return; }
-        if (move.row != moves[step].row || move.column != moves[step].column) { return; }
-        play(move);
+        if (move.row != moves[step][0] || move.column != moves[step][1]) { return; }
+        play(move.row, move.column);
         step++;
         if (step < moves.length) {
-            play(moves[step]);
+            play(moves[step][0], moves[step][1]);
             step++;
         }
     }
