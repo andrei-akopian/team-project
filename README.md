@@ -115,13 +115,13 @@ Instance Variables:
 - private Board board
 Methods:
 - public Game()
-- public void playerInput(Move move)
+- public void playerInput(int r, int c)
 - public void flipTurn()
-- public Move undo()
+- public int[] undo()
 - public int getTurn()
 - public int getWinner()
 - public board getBoard()
-- public void restore(memento memento)
+- public void restore(Board board, int turn)
 
 ### Board (handles game logic, such as checking for wins)
 Instance Variables:
@@ -129,7 +129,7 @@ Instance Variables:
 - public final int WIN_THRESHOLD
 - private int[][] boardState
 - private int winner
-- private ArrayList<Move> moves
+- private ArrayList<int[]> moves
 Methods:
 - public Board()
 - public boolean inBounds()
@@ -137,12 +137,13 @@ Methods:
 - public int getTile(int row, int column)
 - public boolean tileIsEmpty(int row, int column)
 - public boolean tileIsEmpty(Move move)
-- public boolean makeMove(Move move, int player)
+- public boolean makeMove(int r, int c, int player)
 - public boolean checkWin(int row, int column, int player)
 - public boolean checkDirection(int row, int column, int dx, int dy, int player)
-- public Move undo()
-- public ArrayList<Move> getMoveHistory()
+- public int[] undo()
+- public ArrayList<int[]> getMoveHistory()
 - public Board copy()
+- public String toString()
 ### Puzzle (defines the setup and solution of a puzzle for the tutorial)
 Instance Variables:
 - private final string name
