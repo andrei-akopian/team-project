@@ -26,8 +26,8 @@ class PuzzlesInteractorTest {
     @Test
     void initialisesStartingPositionInSequence() {
         Puzzle puzzle = puzzle(
-                new Move[]{new Move(0, 0), new Move(0, 1)},
-                new Move[]{});
+                new int[][]{{0, 0}, {0, 1}},
+                new int[][]{});
 
         new PuzzlesInteractor(puzzle, presenter, presenter).initialisePosition();
 
@@ -39,7 +39,7 @@ class PuzzlesInteractorTest {
     @Test
     void wrongMoveProducesNoOutputOrProgress() {
         PuzzlesInteractor interactor = interactor(
-                new Move[]{}, new Move[]{new Move(1, 1), new Move(1, 2)});
+                new int[][]{}, new int[][]{{1, 1}, {1, 2}});
 
         interactor.execute(new Move(8, 8));
 
@@ -51,8 +51,8 @@ class PuzzlesInteractorTest {
     @Test
     void correctMoveAutomaticallyPlaysResponseMove() {
         PuzzlesInteractor interactor = interactor(
-                new Move[]{},
-                new Move[]{new Move(1, 1), new Move(1, 2)});
+                new int[][]{},
+                new int[][]{{1, 1}, {1, 2}});
 
         interactor.execute(new Move(1, 1));
 
@@ -64,8 +64,8 @@ class PuzzlesInteractorTest {
     @Test
     void ignoresMovesAfterPuzzleIsComplete() {
         PuzzlesInteractor interactor = interactor(
-                new Move[]{},
-                new Move[]{new Move(1, 1)});
+                new int[][]{},
+                new int[][]{{1, 1}});
 
         interactor.execute(new Move(1, 1));
         interactor.execute(new Move(2, 2));
@@ -77,8 +77,8 @@ class PuzzlesInteractorTest {
     @Test
     void undoDoesNothingAfterPuzzleIsComplete() {
         PuzzlesInteractor interactor = interactor(
-                new Move[]{},
-                new Move[]{new Move(1, 1), new Move(1, 2)});
+                new int[][]{},
+                new int[][]{{1, 1}, {1, 2}});
 
         interactor.execute(new Move(1, 1));
         interactor.undo();
@@ -94,18 +94,18 @@ class PuzzlesInteractorTest {
     @Test
     void undoDoesNothingBeforeAnyMove() {
         PuzzlesInteractor interactor = interactor(
-                new Move[]{},
-                new Move[]{new Move(1, 1), new Move(1, 2)});
+                new int[][]{},
+                new int[][]{{1, 1}, {1, 2}});
 
         interactor.undo();
         assertTrue(presenter.results.isEmpty());
     }
 
-    private PuzzlesInteractor interactor(Move[] start, Move[] moves) {
+    private PuzzlesInteractor interactor(int[][] start, int[][] moves) {
         return new PuzzlesInteractor(puzzle(start, moves), presenter, presenter);
     }
 
-    private Puzzle puzzle(Move[] start, Move[] moves) {
+    private Puzzle puzzle(int[][] start, int[][] moves) {
         return new Puzzle("Test", "Beginner", start, moves);
     }
 

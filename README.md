@@ -162,7 +162,6 @@ Methods:
 - public int getWinner()
 - public int getTile(int row, int column)
 - public boolean tileIsEmpty(int row, int column)
-- public boolean tileIsEmpty(Move move)
 - public boolean makeMove(int r, int c, int player)
 - public boolean checkWin(int row, int column, int player)
 - public boolean checkDirection(int row, int column, int dx, int dy, int player)
@@ -174,15 +173,15 @@ Methods:
 Instance Variables:
 - private final string name
 - private final string level
-- private final Move[] start
-- private final Move[] moves
+- private final int[][] start
+- private final int[][] moves
 
 Methods:
-- public puzzle(string name, string level, Move[] start, Move[] moves)
+- public puzzle(string name, string level, int[][] start, int[][] moves)
 - public string getName()
 - public string getLevel()
-- public Move[] getStart()
-- public Move[] getMoves()
+- public int[][] getStart()
+- public int[][] getMoves()
   
 ---
 ## API Usage
