@@ -56,6 +56,13 @@ All members agree to provide honest and fair peer evaluations.
 By signing below, we acknowledge that we have read, discussed, and agreed to these terms. We understand that this contract is binding for the duration of the course and may be revised with the agreement of all team members.
 
 Team Member Signatures:
+
 Andrew Zhang
+
+Huiting Huang (Jean Huang)
+
+Andrei Akopian
+
+Yuehan(Melody) Gao
+
 Saiesh Rampersad
-(type names here)
