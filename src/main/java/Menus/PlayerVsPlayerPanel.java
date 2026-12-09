@@ -22,10 +22,12 @@ import java.awt.Font;
 
 public class PlayerVsPlayerPanel extends JPanel {
     private final LoginViewModel loginViewModel;
+    private final JPanel centeredPanel;
 
     public PlayerVsPlayerPanel(LoginViewModel loginViewModel)  {
         this.loginViewModel = loginViewModel;
-        setLayout(new BoxLayout(this,  BoxLayout.Y_AXIS));
+        this.centeredPanel = new JPanel();
+        centeredPanel.setLayout(new BoxLayout(centeredPanel,  BoxLayout.Y_AXIS));
 
         JLabel title = new JLabel("Player vs. Player");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -42,9 +44,10 @@ public class PlayerVsPlayerPanel extends JPanel {
         });
         playButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        add(title);
-        add(playButton);
-        setBorder(BorderFactory.createEmptyBorder(300, 0, 300, 0));
+        centeredPanel.add(title);
+        centeredPanel.add(playButton);
+        setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        add(centeredPanel);
     }
     public void open() {
         GameViewModel model = new GameViewModel();

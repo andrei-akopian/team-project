@@ -24,9 +24,12 @@ import java.awt.Font;
 public class PlayerVsBotPanel extends JPanel {
   private final LoginViewModel loginViewModel;
   private final JComboBox<String> dropdown;
+  private final JPanel centeredPanel;
+
   public PlayerVsBotPanel(LoginViewModel loginViewModel) {
     this.loginViewModel = loginViewModel;
-    setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    this.centeredPanel = new JPanel();
+    centeredPanel.setLayout(new BoxLayout(centeredPanel, BoxLayout.Y_AXIS));
 
     JLabel title = new JLabel("Player vs. Bot");
     title.setFont(new Font("Arial", Font.BOLD, 28));
@@ -53,11 +56,12 @@ public class PlayerVsBotPanel extends JPanel {
     });
     playButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-    add(title);
-    add(dropdownLabel);
-    add(dropdown);
-    add(playButton);
-    setBorder(BorderFactory.createEmptyBorder(300, 0, 300, 0));
+    centeredPanel.add(title);
+    centeredPanel.add(dropdownLabel);
+    centeredPanel.add(dropdown);
+    centeredPanel.add(playButton);
+    setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+    add(centeredPanel);
   }
   public void open() {
     GameViewModel model = new GameViewModel();
